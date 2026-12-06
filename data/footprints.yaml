@@ -1,0 +1,229 @@
+# 足迹地图数据源（新增游记只需在 stops 中追加一条即可）
+routes:
+  - name: "2010 川藏骑行"
+    color: "#0284c7"
+    points: ["litang-318", "lhasa"]
+  - name: "2011 大西北骑行"
+    color: "#0ea5e9"
+    points: ["xihaizhen", "jiayuguan", "dunhuang", "kanas"]
+  - name: "2024–2025 北美行迹"
+    color: "#f59e0b"
+    points: ["banff", "zion", "alaska"]
+
+stops:
+  - id: "alaska"
+    place: "阿拉斯加 · 安克雷奇 & 迪纳利"
+    short: "阿拉斯加"
+    country: "美国"
+    region: "na"
+    year: 2025
+    date: "2025.07"
+    lat: 61.22
+    lon: -149.90
+    image: "/alaska/mountain1.jpg"
+    summary: "七月盛夏的极昼之旅：安克雷奇、迪纳利雪山、冰川与朋友相聚。"
+    posts:
+      - title: "阿拉斯加的极昼"
+        url: "/posts/2025-07-04-alaska/"
+        date: "2025-07-04"
+
+  - id: "zion"
+    place: "犹他 Zion & 美西大环线"
+    short: "Zion / 拱门"
+    country: "美国"
+    region: "na"
+    year: 2024
+    date: "2024.07"
+    lat: 37.30
+    lon: -113.03
+    image: "/zion/arch6.jpg"
+    summary: "九天两千英里美西自驾：盐湖城、拱门国家公园、Zion 峡谷、纪念碑谷与丹佛。"
+    posts:
+      - title: "Zion"
+        url: "/posts/2024-07-06-zion/"
+        date: "2024-07-06"
+
+  - id: "banff"
+    place: "加拿大落基山 · 班夫 & 路易斯湖"
+    short: "班夫"
+    country: "加拿大"
+    region: "na"
+    year: 2024
+    date: "2024.02"
+    lat: 51.42
+    lon: -116.18
+    image: "/canada/lake.jpg"
+    summary: "冬日落基山滑雪与公路之旅，冰雪湖泊与老友重逢，春风不老。"
+    posts:
+      - title: "春风不老"
+        url: "/posts/2024-02-09-chun-feng-bu-lao/"
+        date: "2024-02-09"
+
+  - id: "lhasa"
+    place: "西藏 · 拉萨（日光城）"
+    short: "拉萨"
+    country: "中国"
+    region: "asia"
+    year: 2015
+    date: "2010 / 2015"
+    lat: 29.65
+    lon: 91.11
+    image: "/tibet2/yang.JPG"
+    summary: "单车抵藏与多年后重返日光城，关于羊湖、冰川与北哥的歌。"
+    posts:
+      - title: "日光城的歌"
+        url: "/posts/2015-10-09-ri-guang-cheng-de-ge/"
+        date: "2015-10-09"
+      - title: "此情可问天"
+        url: "/posts/2010-08-06-ci-qing-ke-wen-tian/"
+        date: "2010-08-06"
+
+  - id: "kohtao"
+    place: "泰国 · 涛岛"
+    short: "泰国涛岛"
+    country: "泰国"
+    region: "asia"
+    year: 2015
+    date: "2015.06"
+    lat: 10.10
+    lon: 99.84
+    image: "/tailand/boat02.JPG"
+    summary: "热带海风与水下失重，涛岛考潜水证的《蛮荒记》。"
+    posts:
+      - title: "蛮荒记"
+        url: "/posts/2015-06-26-man-huang-ji/"
+        date: "2015-06-26"
+
+  - id: "taiwan"
+    place: "中国台湾 · 台北 / 花莲 / 垦丁"
+    short: "台湾"
+    country: "中国台湾"
+    region: "asia"
+    year: 2014
+    date: "2014.10"
+    lat: 23.98
+    lon: 121.60
+    image: "/taiwan/hualian.jpg"
+    summary: "六日环岛流水账：台北葱油饼、花莲太平洋海岸与垦丁佳乐水。"
+    posts:
+      - title: "台湾流水账"
+        url: "/posts/2014-10-08-tai-wan-liu-shui-zhang/"
+        date: "2014-10-08"
+
+  - id: "shenzhen"
+    place: "广东深圳 · 西冲"
+    short: "深圳西冲"
+    country: "中国"
+    region: "asia"
+    year: 2013
+    date: "2013.10"
+    lat: 22.48
+    lon: 114.55
+    image: "/shenzhen/xichong.jpg"
+    summary: "又是一年花开日，江上数青峰。从大一骑行队开始的西冲与海风记忆。"
+    posts:
+      - title: "西冲行记"
+        url: "/posts/2013-10-28-xi-chong-xing-ji/"
+        date: "2013-10-28"
+
+  - id: "nepal"
+    place: "尼泊尔 · 安纳普尔纳 ABC"
+    short: "尼泊尔 ABC"
+    country: "尼泊尔"
+    region: "asia"
+    year: 2013
+    date: "2013.03"
+    lat: 28.53
+    lon: 83.88
+    image: "/nepal/snowmountain.jpg"
+    summary: "安纳普尔纳大本营徒步与博卡拉滑翔伞，旅途中不期而遇的人与雪山。"
+    posts:
+      - title: "但生不期遇"
+        url: "/posts/2013-03-13-dan-sheng-bu-qi-yu/"
+        date: "2013-03-13"
+
+  - id: "kanas"
+    place: "新疆 · 喀纳斯"
+    short: "喀纳斯"
+    country: "中国"
+    region: "asia"
+    year: 2011
+    date: "2011.08"
+    lat: 48.72
+    lon: 87.01
+    image: "/xinjiang/kanasilake.jpg"
+    summary: "大西北骑行终点：喀纳斯湖水、马奶酒、馕味与绿皮火车的告别。"
+    posts:
+      - title: "扯乎"
+        url: "/posts/2011-08-05-che-hu/"
+        date: "2011-08-05"
+
+  - id: "dunhuang"
+    place: "甘肃 · 敦煌 & 鸣沙山"
+    short: "敦煌"
+    country: "中国"
+    region: "asia"
+    year: 2011
+    date: "2011.07"
+    lat: 40.14
+    lon: 94.66
+    image: "/xinjiang/mingshashan.jpg"
+    summary: "玉门瓜洲一路向西，酷暑戈壁尽头的敦煌与鸣沙山。"
+    posts:
+      - title: "敦煌在这里"
+        url: "/posts/2011-07-27-dun-huang-zai-zhe-li/"
+        date: "2011-07-27"
+
+  - id: "jiayuguan"
+    place: "甘肃 · 嘉峪关 & 河西走廊"
+    short: "嘉峪关"
+    country: "中国"
+    region: "asia"
+    year: 2011
+    date: "2011.07"
+    lat: 39.77
+    lon: 98.29
+    image: "/xinjiang/jiayuguan.jpg"
+    summary: "翻越达坂山、青石嘴与俄博，烈日下穿行河西走廊抵达嘉峪关。"
+    posts:
+      - title: "这边太阳大得很"
+        url: "/posts/2011-07-21-zhe-bian-tai-yang-da-de-hen/"
+        date: "2011-07-21"
+
+  - id: "xihaizhen"
+    place: "青海 · 青海湖西海镇"
+    short: "青海湖"
+    country: "中国"
+    region: "asia"
+    year: 2011
+    date: "2011.07"
+    lat: 36.96
+    lon: 100.90
+    image: "/xinjiang/qinghaihu.jpg"
+    summary: "由兰州经西宁奔赴青海湖西海镇，与同路骑友启程大西北。"
+    posts:
+      - title: "西海镇"
+        url: "/posts/2011-07-17-xi-hai-zhen/"
+        date: "2011-07-17"
+
+  - id: "litang-318"
+    place: "四川理塘 & 318 川藏线"
+    short: "318 川藏线"
+    country: "中国"
+    region: "asia"
+    year: 2010
+    date: "2010.07–08"
+    lat: 30.00
+    lon: 100.27
+    image: "/tibet/nujiang.jpg"
+    summary: "成都出发骑行 318：海拔四千米理塘的短裤火锅、海子山与怒江 72 弯。"
+    posts:
+      - title: "藏区无平路"
+        url: "/posts/2010-07-26-zang-qu-wu-ping-lu/"
+        date: "2010-07-26"
+      - title: "扎西德勒与糖果的故事"
+        url: "/posts/2010-08-01-zha-xi-de-le-yu-tang-guo-de-gu-shi/"
+        date: "2010-08-01"
+      - title: "两瓶啤酒YI支烟"
+        url: "/posts/2010-08-03-liang-ping-pi-jiu-YI-zhi-yan/"
+        date: "2010-08-03"

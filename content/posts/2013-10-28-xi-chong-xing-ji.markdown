@@ -5,6 +5,8 @@ date: 2013-10-28T00:27:00-08:00
 comments: true
 categories: ["OnTheRoad"]
 aliases: ["/blog/2013/10/28/xi-chong-xing-ji/"]
+description: "从大一骑行队开始的深圳西冲记忆，海风、单车与少年意气。"
+images: ["/shenzhen/xichong.jpg"]
 ---
 
 ![image](/shenzhen/xichong.jpg)

@@ -3,6 +3,8 @@ title: "春风不老"
 date: 2024-02-09T13:51:30-08:00
 comments: true
 categories: ["OnTheRoad"]
+description: "冬日加拿大落基山滑雪与班夫、路易斯湖公路之旅，老友重逢，春风不老。"
+images: ["/canada/lake.jpg"]
 ---
 
 {{< badge >}}

@@ -11,11 +11,12 @@ title = "陋室"
   headline = "碌碌三十余载,自思无益于国家,每念及此,万念俱灰"
   bio = "sonnewilling.com"
   links = [
-    { twitter = "https://sonnewilling.com" }
+    { github = "https://github.com/wanax" },
+    { rss = "https://sonnewilling.com/index.xml" }
   ]
 
 [params]
   dateFormat = "2 January 2006"
 
   # mainSections = ["section1", "section2"]
-  description = "My awesome website"
+  description = "陋室 · 旅途游记、生活随笔与读书笔记"

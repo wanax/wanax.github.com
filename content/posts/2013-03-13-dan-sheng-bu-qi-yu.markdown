@@ -5,6 +5,8 @@ date: 2013-03-13T17:44:00-08:00
 comments: true
 categories: ["OnTheRoad"]
 aliases: ["/blog/2013/03/13/dan-sheng-bu-qi-yu/"]
+description: "尼泊尔安纳普尔纳 ABC 徒步与博卡拉滑翔伞，旅途中不期而遇的人与雪山。"
+images: ["/nepal/snowmountain.jpg"]
 ---
 
 ![image](/nepal/dinner.jpg)

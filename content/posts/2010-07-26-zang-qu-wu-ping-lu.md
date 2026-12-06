@@ -5,6 +5,8 @@ date: 2010-07-26T22:40:00-08:00
 comments: true
 categories: ["OnTheRoad"]
 aliases: ["/blog/2010/07/26/cang-qu-wu-ping-lu/", "/blog/2010/07/26/zang-qu-wu-ping-lu/"]
+description: "海拔四千多米理塘夜色里的短裤与火锅，川藏线上的苦乐日常。"
+images: ["/tibet/sun.jpg"]
 ---
 
 ![image](/tibet/sun.jpg)

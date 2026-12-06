@@ -5,6 +5,8 @@ date: 2015-10-09T21:05:00-08:00
 comments: true
 categories: ["OnTheRoad"]
 aliases: ["/blog/2015/10/09/ri-guang-cheng-de-ge/"]
+description: "重返拉萨日光城与羊湖，关于北哥、老友与高原的歌。"
+images: ["/tibet2/yang.JPG"]
 ---
 
 ![image](/tibet2/yang.JPG)

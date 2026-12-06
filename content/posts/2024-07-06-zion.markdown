@@ -3,6 +3,8 @@ title: "Zion"
 date: 2024-07-06T16:36:25-07:00
 comments: true
 categories: ["OnTheRoad"]
+description: "九天两千英里美西大环线自驾：盐湖城、拱门国家公园、Zion 峡谷、纪念碑谷与丹佛。"
+images: ["/zion/arch6.jpg"]
 ---
 
 前几天周四五放假，索性请多三天凑了个九天小长假，约了几位朋友去中部自驾。

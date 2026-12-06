@@ -5,6 +5,8 @@ date: 2010-08-01T22:08:00-08:00
 comments: true
 categories: ["OnTheRoad"]
 aliases: ["/blog/2010/08/01/zha-xi-de-le-yu-tang-guo-de-gu-shi/"]
+description: "怒江七十二弯与藏区孩子们的“扎西德勒”，川藏骑行路上的温暖瞬间。"
+images: ["/tibet/nujiang.jpg"]
 ---
 
 ![image](/tibet/beige.jpg)

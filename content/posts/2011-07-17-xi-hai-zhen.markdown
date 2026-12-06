@@ -5,6 +5,8 @@ date: 2011-07-17T21:35:00-08:00
 comments: true
 categories: ["OnTheRoad"]
 aliases: ["/blog/2011/07/17/xi-hai-zhen/"]
+description: "由兰州入西宁赴青海湖西海镇，与同路骑友奔赴西北的起点。"
+images: ["/xinjiang/qinghaihu.jpg"]
 ---
 
 ![image](/xinjiang/jihe.jpg)

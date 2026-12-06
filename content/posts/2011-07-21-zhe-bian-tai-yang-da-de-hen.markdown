@@ -5,6 +5,8 @@ date: 2011-07-21T21:30:00-08:00
 comments: true
 categories: ["OnTheRoad"]
 aliases: ["/blog/2011/07/21/zhe-bian-tai-yang-da-de-hen/"]
+description: "翻越达坂山、穿行青海与河西走廊抵达嘉峪关的烈日骑行日记。"
+images: ["/xinjiang/jiayuguan.jpg"]
 ---
 
 这边太阳大得很，今天骑了一上午脖子通红，菊花另算。

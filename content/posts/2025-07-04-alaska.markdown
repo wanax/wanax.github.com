@@ -3,6 +3,8 @@ title: "阿拉斯加的极昼"
 date: 2025-07-04T14:56:08-07:00
 comments: true
 categories: ["OnTheRoad"]
+description: "七月盛夏的阿拉斯加极昼之旅：安克雷奇、迪纳利雪山、冰川与朋友相聚的夏日记忆。"
+images: ["/alaska/mountain1.jpg"]
 ---
 
 又是一年花开日，江上数青峰。

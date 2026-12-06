@@ -5,6 +5,8 @@ date: 2010-08-03T22:12:00-08:00
 comments: true
 categories: ["OnTheRoad"]
 aliases: ["/blog/2010/08/03/liang-ping-pi-jiu-YI-zhi-yan/"]
+description: "川藏线骑行记：从成都出发一路向西，海子山与路上的酒与烟。"
+images: ["/tibet/haizi.jpg"]
 ---
 
 ![image](/tibet/haizi.jpg)

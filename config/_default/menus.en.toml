@@ -20,6 +20,11 @@
   pageRef = "categories"
   weight = 20
 
+[[main]]
+  name = "Footprints"
+  pageRef = "footprints"
+  weight = 25
+
 #[[main]]
 #  name = "Tags"
 #  pageRef = "tags"

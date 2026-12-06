@@ -5,6 +5,8 @@ date: 2015-06-26T00:32:00-08:00
 comments: true
 categories: ["OnTheRoad"]
 aliases: ["/blog/2015/06/26/man-huang-ji/"]
+description: "泰国涛岛学潜水与海岛漫游的《蛮荒记》。"
+images: ["/tailand/boat02.JPG"]
 ---
 
 #### 0.1 无关紧要的废话

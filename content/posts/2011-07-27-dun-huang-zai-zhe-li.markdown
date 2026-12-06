@@ -5,6 +5,8 @@ date: 2011-07-27T17:59:00-08:00
 comments: true
 categories: ["OnTheRoad"]
 aliases: ["/blog/2011/07/27/dun-huang-zai-zhe-li/"]
+description: "骑行河西走廊，从玉门瓜洲一路奔向敦煌与鸣沙山。"
+images: ["/xinjiang/mingshashan.jpg"]
 ---
 
 ![image](/xinjiang/dunhuang.jpg)

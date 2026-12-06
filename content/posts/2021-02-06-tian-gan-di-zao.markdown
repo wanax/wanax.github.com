@@ -5,6 +5,8 @@ date: 2021-02-06T15:30:00-08:00
 comments: true
 categories: ["Life"]
 aliases: ["/blog/2021/02/06/tian-gan-di-zao/"]
+description: "回望往日与旧友，记录一段天干地燥岁月里的心境与故事。"
+images: ["/tibet/b4.jpg"]
 ---
 
 {{< badge >}}

@@ -537,8 +537,8 @@ stops:
   # ================= 青春与故乡（Life 长期印记） =================
   - id: "shenzhen-life"
     kind: "life"
-    place: "广东深圳 · 深大 / 华强北 / 海岸城"
-    short: "深圳 · 青春"
+    place: "深圳 · 深大 / 华强北 / 海岸城"
+    short: "深圳"
     country: "中国"
     region: "asia"
     subregion: "asia"
@@ -566,8 +566,8 @@ stops:
 
   - id: "shandong-home"
     kind: "life"
-    place: "山东 · 故乡与年味"
-    short: "山东 · 故乡"
+    place: "山东"
+    short: "山东"
     country: "中国"
     region: "asia"
     subregion: "asia"

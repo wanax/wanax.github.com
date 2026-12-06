@@ -4,6 +4,7 @@ title: "回家过年记"
 date: 2015-02-18T16:47:00-08:00
 comments: true
 categories: ["Life"]
+aliases: ["/blog/2015/02/18/hui-jia-guo-nian-ji/"]
 ---
 
 ## 车上

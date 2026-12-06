@@ -4,6 +4,7 @@ title: "敦煌在这里"
 date: 2011-07-27T17:59:00-08:00
 comments: true
 categories: ["OnTheRoad"]
+aliases: ["/blog/2011/07/27/dun-huang-zai-zhe-li/"]
 ---
 
 ![image](/xinjiang/dunhuang.jpg)

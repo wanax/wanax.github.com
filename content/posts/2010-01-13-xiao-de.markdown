@@ -4,6 +4,7 @@ title: "小得"
 date: 2010-01-13T13:09:00-08:00
 comments: true
 categories: ["Life"]
+aliases: ["/blog/2010/01/13/xiao-de/"]
 ---
 
 风停雨住稍稍，

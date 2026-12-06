@@ -4,6 +4,7 @@ title: "题由开篇点"
 date: 2009-08-25T20:28:00-08:00
 comments: true
 categories: ["Life"]
+aliases: ["/blog/2009/08/25/ti-you-kai-pian-dian/"]
 ---
 
 人生有缘千里见，进我空间且听谈：

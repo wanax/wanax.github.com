@@ -4,6 +4,7 @@ title: "新词汇老感觉"
 date: 2010-10-09T02:56:00-08:00
 comments: true
 categories: ["Life"]
+aliases: ["/blog/2010/10/09/xin-ci-hui-lao-gan-jue/"]
 ---
 
 看书看到个名词挺带感的，“制度性专家”。

@@ -4,6 +4,7 @@ title: "两瓶啤酒YI支烟"
 date: 2010-08-03T22:12:00-08:00
 comments: true
 categories: ["OnTheRoad"]
+aliases: ["/blog/2010/08/03/liang-ping-pi-jiu-YI-zhi-yan/"]
 ---
 
 ![image](/tibet/haizi.jpg)

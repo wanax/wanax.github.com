@@ -4,6 +4,7 @@ title: "胶片儿"
 date: 2011-01-02T17:31:00-08:00
 comments: true
 categories: ["Life"]
+aliases: ["/blog/2011/01/02/xiao-pian-er/"]
 ---
 
 在地铁上看到对外国父女，孩子很皮，动来动去，父亲几次提醒都不听，最后说了句“I’ll fight you”，老实了，我也释然了，哪哪的都一样。

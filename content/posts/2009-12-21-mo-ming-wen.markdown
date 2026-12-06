@@ -4,6 +4,7 @@ title: "莫名问"
 date: 2009-12-21T13:33:00-08:00
 comments: true
 categories: ["Life"]
+aliases: ["/blog/2009/12/21/mo-ming-wen/"]
 ---
 
 桥边红药为谁生，极天青鸟为谁来?

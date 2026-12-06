@@ -4,6 +4,7 @@ title: "日光城的歌"
 date: 2015-10-09T21:05:00-08:00
 comments: true
 categories: ["OnTheRoad"]
+aliases: ["/blog/2015/10/09/ri-guang-cheng-de-ge/"]
 ---
 
 ![image](/tibet2/yang.JPG)

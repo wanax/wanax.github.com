@@ -4,6 +4,7 @@ title: "扎西德勒与糖果的故事"
 date: 2010-08-01T22:08:00-08:00
 comments: true
 categories: ["OnTheRoad"]
+aliases: ["/blog/2010/08/01/zha-xi-de-le-yu-tang-guo-de-gu-shi/"]
 ---
 
 ![image](/tibet/beige.jpg)

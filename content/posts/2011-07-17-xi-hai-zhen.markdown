@@ -4,6 +4,7 @@ title: "西海镇"
 date: 2011-07-17T21:35:00-08:00
 comments: true
 categories: ["OnTheRoad"]
+aliases: ["/blog/2011/07/17/xi-hai-zhen/"]
 ---
 
 ![image](/xinjiang/jihe.jpg)

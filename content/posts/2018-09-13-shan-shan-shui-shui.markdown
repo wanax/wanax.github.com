@@ -4,6 +4,7 @@ title: "山山水水"
 date: 2018-09-13T18:43:00-08:00
 comments: true
 categories: ["Life"]
+aliases: ["/blog/2018/09/13/shan-shan-shui-shui/"]
 ---
 
 周末时候人生第一次踏进剧院，特意穿了鞋去的，怕拖鞋被赶出来。当然，也是怕冷，这边的秋天气势格外喜人，随着一场秋雨便浩浩荡荡地来了。

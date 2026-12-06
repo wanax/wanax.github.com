@@ -4,6 +4,7 @@ title: "五年"
 date: 2010-11-19T12:04:00-08:00
 comments: true
 categories: ["Life"]
+aliases: ["/blog/2010/11/19/wu-nian/"]
 ---
 
 清晨睡梦中的一次转身，带来的是一阵清脆的卡啦声，就这样，我的小P关闭了他的世界，以这种方式和我说了再见。

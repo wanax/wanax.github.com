@@ -4,6 +4,7 @@ title: "这边太阳大得很"
 date: 2011-07-21T21:30:00-08:00
 comments: true
 categories: ["OnTheRoad"]
+aliases: ["/blog/2011/07/21/zhe-bian-tai-yang-da-de-hen/"]
 ---
 
 这边太阳大得很，今天骑了一上午脖子通红，菊花另算。

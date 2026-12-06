@@ -4,6 +4,7 @@ title: "怀抱有时"
 date: 2014-06-17T15:49:00-08:00
 comments: true
 categories: ["Life"]
+aliases: ["/blog/2014/06/17/huai-bao-you-shi/"]
 ---
 
 冬来夏往，就这么着毕业一年。毕业季的时候并没有多少感伤与兴奋，送了几届的人头轮到自己已经累感不爱。

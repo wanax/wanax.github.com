@@ -4,6 +4,7 @@ title: "西冲行记"
 date: 2013-10-28T00:27:00-08:00
 comments: true
 categories: ["OnTheRoad"]
+aliases: ["/blog/2013/10/28/xi-chong-xing-ji/"]
 ---
 
 ![image](/shenzhen/xichong.jpg)

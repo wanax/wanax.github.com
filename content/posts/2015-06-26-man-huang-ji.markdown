@@ -4,6 +4,7 @@ title: "蛮荒记"
 date: 2015-06-26T00:32:00-08:00
 comments: true
 categories: ["OnTheRoad"]
+aliases: ["/blog/2015/06/26/man-huang-ji/"]
 ---
 
 #### 0.1 无关紧要的废话
@@ -112,7 +113,7 @@ categories: ["OnTheRoad"]
 
 第二天早我们还很接地气的雇了个当地的潜导出海玩玩。
 
-![image](/tailand/diving04.png)
+![image](/tailand/diving04.jpg)
 
 ![image](/tailand/diving05.JPG)
 

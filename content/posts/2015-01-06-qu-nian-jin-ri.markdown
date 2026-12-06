@@ -4,6 +4,7 @@ title: "去年今日"
 date: 2015-01-06T20:38:00-08:00
 comments: true
 categories: ["Life"]
+aliases: ["/blog/2015/01/06/qu-nian-jin-ri/"]
 ---
 
 ![image](/shenzhen/app.png)

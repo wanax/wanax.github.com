@@ -4,6 +4,7 @@ title: "此情可问天"
 date: 2010-08-06T21:34:00-08:00
 comments: true
 categories: ["OnTheRoad"]
+aliases: ["/blog/2010/08/06/ci-qing-ke-wen-tian/"]
 ---
 
 ![image](/tibet/post.jpg)

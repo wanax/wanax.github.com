@@ -4,6 +4,7 @@ title: "但生不期遇"
 date: 2013-03-13T17:44:00-08:00
 comments: true
 categories: ["OnTheRoad"]
+aliases: ["/blog/2013/03/13/dan-sheng-bu-qi-yu/"]
 ---
 
 ![image](/nepal/dinner.jpg)

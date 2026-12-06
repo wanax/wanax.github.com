@@ -4,6 +4,7 @@ title: "藏区无平路"
 date: 2010-07-26T22:40:00-08:00
 comments: true
 categories: ["OnTheRoad"]
+aliases: ["/blog/2010/07/26/cang-qu-wu-ping-lu/", "/blog/2010/07/26/zang-qu-wu-ping-lu/"]
 ---
 
 ![image](/tibet/sun.jpg)

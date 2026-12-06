@@ -4,6 +4,7 @@ title: "天干地燥"
 date: 2021-02-06T15:30:00-08:00
 comments: true
 categories: ["Life"]
+aliases: ["/blog/2021/02/06/tian-gan-di-zao/"]
 ---
 
 {{< badge >}}

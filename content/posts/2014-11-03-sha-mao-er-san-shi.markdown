@@ -5,6 +5,7 @@ title: "傻猫二三事"
 date: 2014-11-03T18:31:00-08:00
 comments: true
 categories: ["Life"]
+aliases: ["/blog/2014/11/03/sha-mao-er-san-shi/"]
 ---
 
 现在家里养了一只猫，跟狗一样的猫。

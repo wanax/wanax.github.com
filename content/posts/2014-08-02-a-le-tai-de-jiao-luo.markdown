@@ -4,6 +4,7 @@ title: "阿勒泰的角落"
 date: 2014-08-02T15:05:00-08:00
 comments: true
 categories: ["Read"]
+aliases: ["/blog/2014/08/02/a-le-tai-de-jiao-luo/"]
 ---
 
 论坛闲逛的时候无意间看见有人推荐李娟的书，清新平淡之类的赞美之词倒是没有在意，单看书名中的阿勒泰便足够将我吸引。

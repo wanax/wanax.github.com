@@ -4,6 +4,7 @@ title: "女先生们的书"
 date: 2013-11-20T16:48:00-08:00
 comments: true
 categories: ["Read"]
+aliases: ["/blog/2013/11/20/nu-xian-sheng-men-de-shu/"]
 ---
 
 这段时间除了看了黄仁宇的两部讲历史的书外还看了几本纪实传记之类的书，感觉都还不错，回顾了一番还真巧都是女先生们所作，果然感觉不一样。

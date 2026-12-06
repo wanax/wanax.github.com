@@ -4,6 +4,7 @@ title: "道德与自由"
 date: 2010-12-28T08:55:00-08:00
 comments: true
 categories: ["Read"]
+aliases: ["/blog/2010/12/28/dao-de-yu-zi-you/"]
 ---
 
 >#### 当社会本身是暴君时——约翰 密尔

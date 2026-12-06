@@ -4,6 +4,7 @@ title: "匆匆行"
 date: 2010-11-07T22:09:00-08:00
 comments: true
 categories: ["Life"]
+aliases: ["/blog/2010/11/07/cong-cong-xing/"]
 ---
 
 人山人海开满地，形色匆匆去留无意，天下熙熙。

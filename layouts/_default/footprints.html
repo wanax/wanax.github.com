@@ -2,24 +2,31 @@
 {{ $fp := .Site.Data.footprints }}
 {{ $stops := $fp.stops }}
 {{ $routes := $fp.routes }}
-{{ $postCount := 0 }}
-{{ range $stops }}{{ $postCount = add $postCount (len .posts) }}{{ end }}
+{{ $travelCount := 0 }}
+{{ $lifeCount := 0 }}
+{{ $uniqPosts := slice }}
+{{ range $stops }}
+  {{ if eq .kind "travel" }}{{ $travelCount = add $travelCount 1 }}{{ else }}{{ $lifeCount = add $lifeCount 1 }}{{ end }}
+  {{ range .posts }}
+    {{ if not (in $uniqPosts .url) }}{{ $uniqPosts = $uniqPosts | append .url }}{{ end }}
+  {{ end }}
+{{ end }}
 
 <style>
   .fp-wrap { width: 100%; }
   .fp-stats {
     display: flex;
     flex-wrap: wrap;
-    gap: 0.65rem;
+    gap: 0.55rem;
     margin-top: 0.75rem;
   }
   .fp-pill {
     display: inline-flex;
     align-items: center;
-    gap: 0.4rem;
-    padding: 0.28rem 0.85rem;
+    gap: 0.38rem;
+    padding: 0.26rem 0.8rem;
     border-radius: 999px;
-    font-size: 0.85rem;
+    font-size: 0.84rem;
     background: rgba(14, 116, 144, 0.09);
     color: #0e7490;
     border: 1px solid rgba(14, 116, 144, 0.2);
@@ -29,25 +36,43 @@
     color: #7dd3fc;
     border-color: rgba(56, 189, 248, 0.25);
   }
+  .fp-pill-life {
+    background: rgba(217, 119, 6, 0.1);
+    color: #b45309;
+    border-color: rgba(217, 119, 6, 0.25);
+  }
+  html.dark .fp-pill-life {
+    background: rgba(245, 158, 11, 0.14);
+    color: #fcd34d;
+    border-color: rgba(245, 158, 11, 0.28);
+  }
 
+  .fp-controls {
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+    margin: 1.35rem 0 0.9rem;
+  }
   .fp-toolbar {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
-    gap: 0.75rem;
-    margin: 1.4rem 0 0.85rem;
+    gap: 0.65rem;
   }
-  .fp-tabs, .fp-zoom-group {
+  .fp-tabs, .fp-kind-tabs, .fp-zoom-group {
     display: flex;
     flex-wrap: wrap;
-    gap: 0.45rem;
+    gap: 0.42rem;
     align-items: center;
   }
   .fp-btn {
-    padding: 0.36rem 0.85rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.34rem 0.8rem;
     border-radius: 0.55rem;
-    font-size: 0.85rem;
+    font-size: 0.84rem;
     font-weight: 500;
     border: 1px solid rgba(148, 163, 184, 0.4);
     background: transparent;
@@ -68,12 +93,15 @@
     border-color: #0284c7;
     color: #fff !important;
   }
+  .fp-btn.is-active-life {
+    background: #d97706;
+    border-color: #d97706;
+    color: #fff !important;
+  }
   .fp-zoom-btn {
     width: 32px;
     height: 32px;
     padding: 0;
-    display: inline-flex;
-    align-items: center;
     justify-content: center;
     font-size: 1rem;
     line-height: 1;
@@ -97,7 +125,7 @@
   .fp-svg {
     display: block;
     width: 100%;
-    height: clamp(310px, 50vw, 520px);
+    height: clamp(320px, 50vw, 520px);
     cursor: grab;
     user-select: none;
   }
@@ -125,25 +153,28 @@
 
   .fp-route {
     fill: none;
-    stroke-width: 1.6;
+    stroke-width: 1.65;
     stroke-dasharray: 5 4;
     stroke-linecap: round;
-    opacity: 0.8;
+    opacity: 0.82;
     vector-effect: non-scaling-stroke;
+    transition: opacity 0.2s ease;
   }
   .fp-route-pacific {
     fill: none;
     stroke: #94a3b8;
-    stroke-width: 1.1;
+    stroke-width: 1.05;
     stroke-dasharray: 3 5;
-    opacity: 0.55;
+    opacity: 0.5;
     vector-effect: non-scaling-stroke;
   }
 
-  .fp-pin { cursor: pointer; }
+  /* Distinct Pin Shapes: Circle for Travel (游记), Diamond for Life (漫想) */
+  .fp-pin { cursor: pointer; transition: opacity 0.2s ease; }
+  .fp-pin.is-hidden { opacity: 0; pointer-events: none; }
   .fp-pin-halo {
-    fill: rgba(2, 132, 199, 0.25);
-    transition: transform 0.2s ease, fill 0.2s ease;
+    fill: rgba(2, 132, 199, 0.24);
+    transition: fill 0.2s ease;
   }
   .fp-pin-dot {
     fill: #0284c7;
@@ -151,31 +182,32 @@
     stroke-width: 1.8;
     transition: fill 0.2s ease;
   }
-  .fp-pin.is-na .fp-pin-halo { fill: rgba(245, 158, 11, 0.28); }
-  .fp-pin.is-na .fp-pin-dot { fill: #d97706; }
+  .fp-pin.is-life .fp-pin-halo { fill: rgba(217, 119, 6, 0.26); }
+  .fp-pin.is-life .fp-pin-dot { fill: #d97706; }
+
   .fp-pin.is-selected .fp-pin-dot {
-    fill: #e11d48;
+    fill: #e11d48 !important;
     stroke: #ffffff;
   }
   .fp-pin.is-selected .fp-pin-halo {
-    fill: rgba(225, 29, 72, 0.3);
+    fill: rgba(225, 29, 72, 0.34) !important;
   }
   .fp-pin-label {
     font-size: 11px;
     font-weight: 600;
     fill: #0f172a;
     paint-order: stroke;
-    stroke: rgba(255, 255, 255, 0.92);
+    stroke: rgba(255, 255, 255, 0.94);
     stroke-width: 3px;
     stroke-linejoin: round;
     pointer-events: none;
+    transition: opacity 0.16s ease;
   }
   html.dark .fp-pin-label {
     fill: #f1f5f9;
-    stroke: rgba(15, 23, 42, 0.9);
+    stroke: rgba(15, 23, 42, 0.92);
   }
 
-  /* Legend */
   .fp-legend {
     position: absolute;
     top: 12px;
@@ -183,33 +215,40 @@
     display: flex;
     flex-wrap: wrap;
     gap: 0.75rem;
-    padding: 0.35rem 0.7rem;
+    padding: 0.36rem 0.72rem;
     border-radius: 0.55rem;
     font-size: 0.75rem;
-    background: rgba(255, 255, 255, 0.82);
+    background: rgba(255, 255, 255, 0.86);
     backdrop-filter: blur(6px);
     color: #334155;
     border: 1px solid rgba(148, 163, 184, 0.28);
     pointer-events: none;
   }
   html.dark .fp-legend {
-    background: rgba(15, 23, 42, 0.78);
+    background: rgba(15, 23, 42, 0.8);
     color: #cbd5e1;
     border-color: rgba(148, 163, 184, 0.2);
   }
   .fp-legend-item {
     display: inline-flex;
     align-items: center;
-    gap: 0.32rem;
+    gap: 0.34rem;
   }
-  .fp-dot-swatch {
-    width: 8px;
-    height: 8px;
+  .fp-swatch-circle {
+    width: 9px;
+    height: 9px;
     border-radius: 999px;
     display: inline-block;
   }
+  .fp-swatch-diamond {
+    width: 8px;
+    height: 8px;
+    transform: rotate(45deg);
+    border-radius: 1.5px;
+    display: inline-block;
+  }
 
-  /* Sleek docked horizontal detail bar beneath the map (zero pin occlusion) */
+  /* Docked horizontal detail bar beneath map (zero pin occlusion) */
   .fp-popup {
     display: flex;
     flex-direction: row;
@@ -222,10 +261,10 @@
     background: rgba(22, 31, 46, 0.95);
     border-top-color: rgba(148, 163, 184, 0.18);
   }
-  .fp-popup-img-wrap {
+  .fp-popup-media {
     position: relative;
-    width: 240px;
-    min-height: 148px;
+    width: 260px;
+    min-height: 158px;
     flex-shrink: 0;
     overflow: hidden;
     background: #0f172a;
@@ -236,18 +275,76 @@
     object-fit: cover;
     display: block;
   }
+  /* Editorial typographic cover for text-only Life stops */
+  .fp-typo-cover {
+    width: 100%;
+    height: 100%;
+    padding: 2.35rem 1rem 0.9rem;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    background: linear-gradient(135deg, #451a03 0%, #92400e 45%, #1e293b 100%);
+    color: #fef3c7;
+    position: relative;
+  }
+  .fp-typo-coords {
+    position: absolute;
+    right: 10px;
+    bottom: 8px;
+    font-size: 0.68rem;
+    letter-spacing: 0.06em;
+    opacity: 0.45;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  }
+  .fp-typo-quote {
+    margin: 0;
+    font-size: 0.82rem;
+    line-height: 1.5;
+    color: rgba(254, 243, 199, 0.95);
+    font-style: italic;
+  }
   .fp-popup-badge {
     position: absolute;
     top: 10px;
     left: 10px;
-    padding: 0.16rem 0.55rem;
+    padding: 0.16rem 0.56rem;
     border-radius: 999px;
-    font-size: 0.75rem;
+    font-size: 0.74rem;
     font-weight: 600;
-    background: rgba(15, 23, 42, 0.72);
+    background: rgba(15, 23, 42, 0.74);
     color: #fff;
     backdrop-filter: blur(4px);
+    z-index: 2;
   }
+  .fp-kind-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+    padding: 0.12rem 0.5rem;
+    border-radius: 999px;
+    font-size: 0.73rem;
+    font-weight: 600;
+    vertical-align: middle;
+    margin-left: 0.45rem;
+  }
+  .fp-kind-tag-travel {
+    background: rgba(2, 132, 199, 0.12);
+    color: #0369a1;
+  }
+  html.dark .fp-kind-tag-travel {
+    background: rgba(56, 189, 248, 0.16);
+    color: #7dd3fc;
+  }
+  .fp-kind-tag-life {
+    background: rgba(217, 119, 6, 0.14);
+    color: #b45309;
+  }
+  html.dark .fp-kind-tag-life {
+    background: rgba(245, 158, 11, 0.18);
+    color: #fcd34d;
+  }
+
   .fp-popup-body {
     padding: 0.95rem 1.2rem;
     display: flex;
@@ -256,46 +353,31 @@
     flex: 1;
     min-width: 0;
   }
-  @media (max-width: 640px) {
-    .fp-popup {
-      flex-direction: column;
-    }
-    .fp-popup-img-wrap {
-      width: 100%;
-      height: 165px;
-    }
-    .fp-legend {
-      top: 8px;
-      right: 8px;
-      font-size: 0.7rem;
-      gap: 0.5rem;
-    }
-  }
   .fp-popup-title {
     margin: 0;
-    font-size: 1.02rem;
+    font-size: 1.04rem;
     font-weight: 700;
-    line-height: 1.35;
+    line-height: 1.38;
   }
   .fp-popup-summary {
-    margin: 0.38rem 0 0.7rem;
-    font-size: 0.84rem;
-    line-height: 1.5;
+    margin: 0.38rem 0 0.72rem;
+    font-size: 0.85rem;
+    line-height: 1.55;
     color: #475569;
   }
   html.dark .fp-popup-summary { color: #cbd5e1; }
   .fp-popup-links {
     display: flex;
     flex-wrap: wrap;
-    gap: 0.45rem;
+    gap: 0.42rem;
   }
   .fp-post-link {
     display: inline-flex;
     align-items: center;
-    gap: 0.25rem;
-    padding: 0.28rem 0.68rem;
+    gap: 0.22rem;
+    padding: 0.26rem 0.65rem;
     border-radius: 0.45rem;
-    font-size: 0.82rem;
+    font-size: 0.8rem;
     font-weight: 600;
     text-decoration: none;
     background: #0284c7;
@@ -306,18 +388,32 @@
     background: #0369a1;
     transform: translateY(-1px);
   }
+  .fp-post-link.is-life {
+    background: #d97706;
+  }
+  .fp-post-link.is-life:hover {
+    background: #b45309;
+  }
+
+  @media (max-width: 640px) {
+    .fp-popup { flex-direction: column; }
+    .fp-popup-media { width: 100%; height: 165px; }
+    .fp-legend { top: 8px; right: 8px; font-size: 0.7rem; gap: 0.48rem; }
+  }
 
   /* Timeline Cards Grid */
   .fp-section-head {
     display: flex;
+    flex-wrap: wrap;
     align-items: baseline;
     justify-content: space-between;
-    margin: 2.2rem 0 1rem;
+    gap: 0.5rem;
+    margin: 2.1rem 0 1rem;
   }
   .fp-grid {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(265px, 1fr));
-    gap: 1.15rem;
+    gap: 1.1rem;
   }
   .fp-card {
     display: flex;
@@ -337,8 +433,11 @@
     box-shadow: 0 10px 26px rgba(15, 23, 42, 0.1);
     border-color: rgba(2, 132, 199, 0.45);
   }
+  .fp-card.is-life:hover {
+    border-color: rgba(217, 119, 6, 0.55);
+  }
   .fp-card.is-selected {
-    border-color: #e11d48;
+    border-color: #e11d48 !important;
     box-shadow: 0 0 0 2px rgba(225, 29, 72, 0.18);
   }
   .fp-card-thumb {
@@ -355,25 +454,23 @@
     display: block;
     transition: transform 0.35s ease;
   }
-  .fp-card:hover .fp-card-thumb img {
-    transform: scale(1.04);
-  }
+  .fp-card:hover .fp-card-thumb img { transform: scale(1.04); }
   .fp-card-body {
-    padding: 0.85rem 0.95rem 0.95rem;
+    padding: 0.82rem 0.95rem 0.92rem;
     display: flex;
     flex-direction: column;
     flex: 1;
   }
   .fp-card-title {
-    font-size: 0.98rem;
+    font-size: 0.96rem;
     font-weight: 700;
     margin: 0;
-    line-height: 1.35;
+    line-height: 1.38;
   }
   .fp-card-desc {
-    font-size: 0.83rem;
+    font-size: 0.82rem;
     line-height: 1.5;
-    margin: 0.35rem 0 0.75rem;
+    margin: 0.35rem 0 0.72rem;
     color: #475569;
     flex: 1;
   }
@@ -383,12 +480,12 @@
     flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
-    gap: 0.45rem;
+    gap: 0.42rem;
   }
   .fp-locate-btn {
-    padding: 0.24rem 0.58rem;
+    padding: 0.24rem 0.56rem;
     border-radius: 0.4rem;
-    font-size: 0.78rem;
+    font-size: 0.76rem;
     border: 1px solid rgba(148, 163, 184, 0.4);
     background: transparent;
     color: inherit;
@@ -410,31 +507,41 @@
   <header>
     <h1 class="mt-0 text-4xl font-extrabold text-neutral-900 dark:text-neutral">{{ .Title }}</h1>
     <p class="mt-2 text-base text-neutral-600 dark:text-neutral-300">
-      从川藏线、青海湖到尼泊尔、台湾、涛岛，再跨越太平洋至落基山、美西大环线与阿拉斯加——点击地图上的任意坐标，回看每一段路上的故事。
+      十六年行迹与生活图鉴：蓝色圆点记录「游记 · 在路上」的每一段旅途站点，琥珀菱形标记「漫想 · 生活印记」里散落在故乡、深圳与北美东西岸的时光片段。
     </p>
     <div class="fp-stats">
-      <span class="fp-pill">2010 – 2025 · 16 年行迹</span>
-      <span class="fp-pill">{{ len $stops }} 处足迹坐标</span>
-      <span class="fp-pill">{{ $postCount }} 篇游记文章</span>
-      <span class="fp-pill">横跨亚美两洲</span>
+      <span class="fp-pill">2010 – 2025 · 16 年图鉴</span>
+      <span class="fp-pill">● 游记 · 在路上：{{ $travelCount }} 站</span>
+      <span class="fp-pill fp-pill-life">◆ 漫想 · 生活印记：{{ $lifeCount }} 处</span>
+      <span class="fp-pill">关联 {{ len $uniqPosts }} 篇文章</span>
     </div>
   </header>
 
-  <div class="fp-toolbar">
-    <div class="fp-tabs" role="tablist" aria-label="地图视角切换">
-      <button type="button" class="fp-btn is-active" data-region="all">全球视角 ({{ len $stops }})</button>
-      <button type="button" class="fp-btn" data-region="asia">中国与亚洲 (10)</button>
-      <button type="button" class="fp-btn" data-region="na">北美 (3)</button>
+  <div class="fp-controls">
+    <div class="fp-toolbar">
+      <div class="fp-kind-tabs" role="tablist" aria-label="足迹类型筛选">
+        <button type="button" class="fp-btn is-active" data-kind="all">全部足迹 ({{ len $stops }})</button>
+        <button type="button" class="fp-btn" data-kind="travel"><span class="fp-swatch-circle" style="background:#0284c7;"></span>游记 · 在路上 ({{ $travelCount }})</button>
+        <button type="button" class="fp-btn" data-kind="life"><span class="fp-swatch-diamond" style="background:#d97706;"></span>漫想 · 生活印记 ({{ $lifeCount }})</button>
+      </div>
+      <div class="fp-zoom-group">
+        <button type="button" class="fp-btn fp-zoom-btn" id="fp-zoom-in" title="放大">+</button>
+        <button type="button" class="fp-btn fp-zoom-btn" id="fp-zoom-out" title="缩小">&minus;</button>
+        <button type="button" class="fp-btn" id="fp-zoom-reset" title="重置视角">重置</button>
+      </div>
     </div>
-    <div class="fp-zoom-group">
-      <button type="button" class="fp-btn fp-zoom-btn" id="fp-zoom-in" title="放大">+</button>
-      <button type="button" class="fp-btn fp-zoom-btn" id="fp-zoom-out" title="缩小">&minus;</button>
-      <button type="button" class="fp-btn" id="fp-zoom-reset" title="重置视角">重置</button>
+    <div class="fp-toolbar">
+      <div class="fp-tabs" role="tablist" aria-label="地图视角切换">
+        <button type="button" class="fp-btn is-active" data-region="all">全球视角</button>
+        <button type="button" class="fp-btn" data-region="asia">中国与亚洲</button>
+        <button type="button" class="fp-btn" data-region="na">北美全景</button>
+        <button type="button" class="fp-btn" data-region="us">美国东西岸</button>
+      </div>
     </div>
   </div>
 
   <div class="fp-map-shell" id="fp-map-anchor">
-    <svg id="fp-svg" class="fp-svg" viewBox="0 0 1000 500" preserveAspectRatio="xMidYMid meet" role="img" aria-label="陋室旅途足迹世界地图">
+    <svg id="fp-svg" class="fp-svg" viewBox="0 0 1000 500" preserveAspectRatio="xMidYMid meet" role="img" aria-label="陋室旅途与生活足迹世界地图">
       <g id="fp-viewport">
         <g id="fp-countries"></g>
         <g id="fp-routes"></g>
@@ -443,35 +550,51 @@
     </svg>
 
     <div class="fp-legend">
-      <span class="fp-legend-item"><span class="fp-dot-swatch" style="background:#0284c7;"></span>中国与亚洲</span>
-      <span class="fp-legend-item"><span class="fp-dot-swatch" style="background:#d97706;"></span>北美</span>
-      <span class="fp-legend-item"><span class="fp-dot-swatch" style="background:#e11d48;"></span>当前选中</span>
+      <span class="fp-legend-item"><span class="fp-swatch-circle" style="background:#0284c7;"></span>游记 · 在路上</span>
+      <span class="fp-legend-item"><span class="fp-swatch-diamond" style="background:#d97706;"></span>漫想 · 生活印记</span>
+      <span class="fp-legend-item"><span class="fp-swatch-circle" style="background:#e11d48;"></span>当前选中</span>
     </div>
 
     <div class="fp-popup" id="fp-popup">
-      <div class="fp-popup-img-wrap">
+      <div class="fp-popup-media" id="fp-popup-media">
         <img id="fp-popup-img" class="fp-popup-img no-lightbox" src="" alt="" />
+        <div id="fp-popup-typo" class="fp-typo-cover" style="display:none;">
+          <p id="fp-popup-quote" class="fp-typo-quote"></p>
+          <span id="fp-popup-coords" class="fp-typo-coords"></span>
+        </div>
         <span id="fp-popup-badge" class="fp-popup-badge"></span>
       </div>
       <div class="fp-popup-body">
-        <h3 id="fp-popup-title" class="fp-popup-title"></h3>
+        <h3 class="fp-popup-title">
+          <span id="fp-popup-title"></span>
+          <span id="fp-popup-kind-tag" class="fp-kind-tag"></span>
+        </h3>
         <p id="fp-popup-summary" class="fp-popup-summary"></p>
         <div id="fp-popup-links" class="fp-popup-links"></div>
       </div>
     </div>
   </div>
-  <p class="fp-hint">提示：支持鼠标滚轮缩放、按住拖拽地图；点击下方任意卡片可在地图中快速定位。</p>
+  <p class="fp-hint">提示：支持滚轮缩放、拖拽漫游地图；可按「游记 / 漫想」切换图层，或点击下方卡片一键飞往对应坐标。</p>
 
   <div class="fp-section-head">
-    <h2 class="text-2xl font-bold text-neutral-900 dark:text-neutral m-0">全部足迹时间线</h2>
+    <h2 class="text-2xl font-bold text-neutral-900 dark:text-neutral m-0">足迹与漫想时间线</h2>
+    <span id="fp-grid-count" class="text-sm text-neutral-500 dark:text-neutral-400">显示全部 {{ len $stops }} 处</span>
   </div>
 
   <div class="fp-grid" id="fp-grid">
     {{ range $stops }}
-      <article class="fp-card" data-id="{{ .id }}" data-region="{{ .region }}">
+      {{ $isLife := eq .kind "life" }}
+      <article class="fp-card {{ if $isLife }}is-life{{ end }}" data-id="{{ .id }}" data-kind="{{ .kind }}" data-region="{{ .region }}" data-subregion="{{ .subregion }}">
         <div class="fp-card-thumb" data-locate="{{ .id }}">
-          <img class="no-lightbox" src="{{ .image }}" alt="{{ .place }}" loading="lazy" />
-          <span class="fp-popup-badge">{{ .date }} · {{ .country }}</span>
+          {{ if .image }}
+            <img class="no-lightbox" src="{{ .image }}" alt="{{ .place }}" loading="lazy" />
+          {{ else }}
+            <div class="fp-typo-cover">
+              <p class="fp-typo-quote">{{ .quote | default .summary }}</p>
+              <span class="fp-typo-coords">{{ printf "%.2f°, %.2f°" .lat .lon }}</span>
+            </div>
+          {{ end }}
+          <span class="fp-popup-badge">{{ .date }} · {{ if $isLife }}漫想{{ else }}游记{{ end }}</span>
         </div>
         <div class="fp-card-body">
           <h3 class="fp-card-title text-neutral-900 dark:text-neutral">{{ .place }}</h3>
@@ -479,10 +602,10 @@
           <div class="fp-card-actions">
             <div class="fp-popup-links">
               {{ range .posts }}
-                <a class="fp-post-link" href="{{ .url }}">{{ .title }} &rarr;</a>
+                <a class="fp-post-link {{ if $isLife }}is-life{{ end }}" href="{{ .url }}">{{ .title }} &rarr;</a>
               {{ end }}
             </div>
-            <button type="button" class="fp-locate-btn" data-locate="{{ .id }}">地图定位</button>
+            <button type="button" class="fp-locate-btn" data-locate="{{ .id }}">定位</button>
           </div>
         </div>
       </article>
@@ -506,10 +629,15 @@
   var gPins = document.getElementById("fp-pins");
 
   var popupImg = document.getElementById("fp-popup-img");
+  var popupTypo = document.getElementById("fp-popup-typo");
+  var popupQuote = document.getElementById("fp-popup-quote");
+  var popupCoords = document.getElementById("fp-popup-coords");
   var popupBadge = document.getElementById("fp-popup-badge");
   var popupTitle = document.getElementById("fp-popup-title");
+  var popupKindTag = document.getElementById("fp-popup-kind-tag");
   var popupSummary = document.getElementById("fp-popup-summary");
   var popupLinks = document.getElementById("fp-popup-links");
+  var gridCountEl = document.getElementById("fp-grid-count");
 
   var NS = "http://www.w3.org/2000/svg";
   var W = 1000, H = 500, LON0 = 150, LAT_MAX = 75, LAT_MIN = -56;
@@ -529,50 +657,23 @@
     return { x: x, y: y };
   }
 
-  // Camera state: transform = translate(tx, ty) scale(scale)
-  var cam = { scale: 1.22, tx: -115, ty: -30 };
+  var cam = { scale: 1.04, tx: -22, ty: -10 };
   var PRESETS = {
-    all:  { scale: 1.22, tx: -115, ty: -30 },
-    asia: { scale: 2.85, tx: -510, ty: -265 },
-    na:   { scale: 2.75, tx: -1460, ty: -125 }
+    all:  { scale: 1.04, tx: -22,   ty: -10  },
+    asia: { scale: 2.85, tx: -520,  ty: -265 },
+    na:   { scale: 2.25, tx: -1245, ty: -92  },
+    us:   { scale: 3.45, tx: -2285, ty: -400 }
   };
 
+  var activeKind = "all";
+  var activeRegion = "all";
   var pinGroups = {};
+  var routeEls = [];
   var selectedId = stops.length ? stops[0].id : null;
   var animFrame = null;
 
-  function applyTransform() {
-    viewport.setAttribute("transform", "translate(" + cam.tx.toFixed(2) + "," + cam.ty.toFixed(2) + ") scale(" + cam.scale.toFixed(3) + ")");
-    // Keep pin markers visually crisp and constant-ish size at all zoom levels
-    var inv = 1 / Math.pow(cam.scale, 0.78);
-    stops.forEach(function (s) {
-      var g = pinGroups[s.id];
-      if (!g) return;
-      g.inner.setAttribute("transform", "scale(" + inv.toFixed(3) + ")");
-      var showLabel = (s.id === selectedId) || (cam.scale >= 2.2) || (s.id === "alaska" || s.id === "zion" || s.id === "banff" || s.id === "lhasa" || s.id === "taiwan" || s.id === "kohtao");
-      g.label.style.opacity = showLabel ? "1" : "0";
-    });
-  }
-
-  function animateCam(target, duration) {
-    if (animFrame) cancelAnimationFrame(animFrame);
-    var start = { scale: cam.scale, tx: cam.tx, ty: cam.ty };
-    var t0 = performance.now();
-    duration = duration || 420;
-    function step(now) {
-      var p = Math.min(1, (now - t0) / duration);
-      var e = 1 - Math.pow(1 - p, 3);
-      cam.scale = start.scale + (target.scale - start.scale) * e;
-      cam.tx = start.tx + (target.tx - start.tx) * e;
-      cam.ty = start.ty + (target.ty - start.ty) * e;
-      applyTransform();
-      if (p < 1) animFrame = requestAnimationFrame(step);
-    }
-    animFrame = requestAnimationFrame(step);
-  }
-
   function clampCam(c) {
-    c.scale = Math.max(1.0, Math.min(6.5, c.scale));
+    c.scale = Math.max(1.0, Math.min(7.0, c.scale));
     var minTx = W - W * c.scale - 60;
     var maxTx = 60;
     var minTy = H - H * c.scale - 60;
@@ -582,17 +683,50 @@
     return c;
   }
 
+  function applyTransform() {
+    viewport.setAttribute(
+      "transform",
+      "translate(" + cam.tx.toFixed(2) + "," + cam.ty.toFixed(2) + ") scale(" + cam.scale.toFixed(3) + ")"
+    );
+    var inv = 1 / Math.pow(cam.scale, 0.78);
+    stops.forEach(function (s) {
+      var g = pinGroups[s.id];
+      if (!g) return;
+      g.inner.setAttribute("transform", "scale(" + inv.toFixed(3) + ")");
+      var visibleByKind = activeKind === "all" || s.kind === activeKind;
+      var showLabel = visibleByKind && (s.id === selectedId || cam.scale >= 2.25 || !!s.anchor);
+      g.label.style.opacity = showLabel ? "1" : "0";
+    });
+  }
+
+  function animateCam(target, duration) {
+    if (animFrame) cancelAnimationFrame(animFrame);
+    var safe = clampCam({ scale: target.scale, tx: target.tx, ty: target.ty });
+    var start = { scale: cam.scale, tx: cam.tx, ty: cam.ty };
+    var t0 = performance.now();
+    duration = duration || 440;
+    function step(now) {
+      var p = Math.min(1, (now - t0) / duration);
+      var e = 1 - Math.pow(1 - p, 3);
+      cam.scale = start.scale + (safe.scale - start.scale) * e;
+      cam.tx = start.tx + (safe.tx - start.tx) * e;
+      cam.ty = start.ty + (safe.ty - start.ty) * e;
+      applyTransform();
+      if (p < 1) animFrame = requestAnimationFrame(step);
+    }
+    animFrame = requestAnimationFrame(step);
+  }
+
   function flyToStop(id, zoomScale) {
     var s = stopMap[id];
     if (!s) return;
     var pt = proj(s.lon, s.lat);
-    var z = zoomScale || Math.max(cam.scale, 3.2);
-    var target = clampCam({
+    var z = zoomScale || Math.max(cam.scale, 3.4);
+    animateCam({
       scale: z,
       tx: W * 0.5 - pt.x * z,
       ty: H * 0.5 - pt.y * z
-    });
-    animateCam(target, 480);
+    }, 480);
   }
 
   function selectStop(id, shouldFly) {
@@ -603,29 +737,77 @@
     Object.keys(pinGroups).forEach(function (k) {
       pinGroups[k].root.classList.toggle("is-selected", k === id);
     });
-    if (pinGroups[id]) {
-      gPins.appendChild(pinGroups[id].root);
-    }
+    if (pinGroups[id]) gPins.appendChild(pinGroups[id].root);
 
     document.querySelectorAll(".fp-card").forEach(function (el) {
       el.classList.toggle("is-selected", el.getAttribute("data-id") === id);
     });
 
-    popupImg.src = s.image;
-    popupImg.alt = s.place;
+    var isLife = s.kind === "life";
+    if (s.image) {
+      popupImg.style.display = "block";
+      popupTypo.style.display = "none";
+      popupImg.src = s.image;
+      popupImg.alt = s.place;
+    } else {
+      popupImg.style.display = "none";
+      popupTypo.style.display = "flex";
+      popupQuote.textContent = s.quote || s.summary;
+      popupCoords.textContent = s.lat.toFixed(2) + "°, " + s.lon.toFixed(2) + "°";
+    }
     popupBadge.textContent = s.date + " · " + s.country;
     popupTitle.textContent = s.place;
+    popupKindTag.textContent = isLife ? "◆ 漫想 · 生活印记" : "● 游记 · 在路上";
+    popupKindTag.className = "fp-kind-tag " + (isLife ? "fp-kind-tag-life" : "fp-kind-tag-travel");
     popupSummary.textContent = s.summary;
+
     popupLinks.innerHTML = "";
     (s.posts || []).forEach(function (post) {
       var a = document.createElement("a");
-      a.className = "fp-post-link";
+      a.className = "fp-post-link" + (isLife ? " is-life" : "");
       a.href = post.url;
       a.innerHTML = post.title + " &rarr;";
       popupLinks.appendChild(a);
     });
 
     if (shouldFly) flyToStop(id);
+    else applyTransform();
+  }
+
+  function applyFilters() {
+    var shownCount = 0;
+    var firstVisibleId = null;
+    var selectedStillVisible = false;
+
+    stops.forEach(function (s) {
+      var matchKind = activeKind === "all" || s.kind === activeKind;
+      var g = pinGroups[s.id];
+      if (g) g.root.classList.toggle("is-hidden", !matchKind);
+    });
+
+    routeEls.forEach(function (r) {
+      var show = activeKind === "all" || r.kind === activeKind;
+      r.el.style.opacity = show ? "0.82" : "0.08";
+    });
+
+    document.querySelectorAll(".fp-card").forEach(function (c) {
+      var k = c.getAttribute("data-kind");
+      var r = c.getAttribute("data-region");
+      var sr = c.getAttribute("data-subregion");
+      var matchKind = activeKind === "all" || k === activeKind;
+      var matchRegion = activeRegion === "all" || r === activeRegion || (activeRegion === "us" && sr === "us");
+      var show = matchKind && matchRegion;
+      c.style.display = show ? "" : "none";
+      if (show) {
+        shownCount++;
+        var cid = c.getAttribute("data-id");
+        if (!firstVisibleId) firstVisibleId = cid;
+        if (cid === selectedId) selectedStillVisible = true;
+      }
+    });
+
+    if (gridCountEl) gridCountEl.textContent = "显示 " + shownCount + " / " + stops.length + " 处";
+    if (!selectedStillVisible && firstVisibleId) selectStop(firstVisibleId, false);
     else applyTransform();
   }
 
@@ -641,15 +823,17 @@
   }
 
   function renderRoutesAndPins() {
-    // Subtle trans-Pacific arc connecting Shenzhen/Asia to Banff/North America
-    if (stopMap["shenzhen"] && stopMap["banff"]) {
-      var pa = proj(stopMap["shenzhen"].lon, stopMap["shenzhen"].lat);
-      var pb = proj(stopMap["banff"].lon, stopMap["banff"].lat);
-      var arc = document.createElementNS(NS, "path");
-      arc.setAttribute("class", "fp-route-pacific");
-      arc.setAttribute("d", curvedPath(pa, pb, 0.14));
-      gRoutes.appendChild(arc);
-    }
+    // Subtle trans-Pacific arc (Shenzhen -> Seattle & Shenzhen -> NYC)
+    [["shenzhen-life", "seattle", 0.14], ["shenzhen-life", "nyc-hoboken", 0.19]].forEach(function (pair) {
+      if (stopMap[pair[0]] && stopMap[pair[1]]) {
+        var pa = proj(stopMap[pair[0]].lon, stopMap[pair[0]].lat);
+        var pb = proj(stopMap[pair[1]].lon, stopMap[pair[1]].lat);
+        var arc = document.createElementNS(NS, "path");
+        arc.setAttribute("class", "fp-route-pacific");
+        arc.setAttribute("d", curvedPath(pa, pb, pair[2]));
+        gRoutes.appendChild(arc);
+      }
+    });
 
     routes.forEach(function (r) {
       var pts = (r.points || []).map(function (id) {
@@ -662,33 +846,66 @@
         path.setAttribute("stroke", r.color || "#0284c7");
         path.setAttribute("d", curvedPath(pts[i], pts[i + 1], 0.08));
         gRoutes.appendChild(path);
+        routeEls.push({ el: path, kind: r.kind || "travel" });
       }
     });
 
     stops.forEach(function (s) {
+      var isLife = s.kind === "life";
       var pt = proj(s.lon, s.lat);
       var root = document.createElementNS(NS, "g");
-      root.setAttribute("class", "fp-pin" + (s.region === "na" ? " is-na" : ""));
+      root.setAttribute("class", "fp-pin" + (isLife ? " is-life" : " is-travel"));
       root.setAttribute("transform", "translate(" + pt.x.toFixed(1) + "," + pt.y.toFixed(1) + ")");
 
       var inner = document.createElementNS(NS, "g");
 
-      var halo = document.createElementNS(NS, "circle");
-      halo.setAttribute("class", "fp-pin-halo");
-      halo.setAttribute("r", "11");
+      if (isLife) {
+        var haloRect = document.createElementNS(NS, "rect");
+        haloRect.setAttribute("class", "fp-pin-halo");
+        haloRect.setAttribute("x", "-8.5");
+        haloRect.setAttribute("y", "-8.5");
+        haloRect.setAttribute("width", "17");
+        haloRect.setAttribute("height", "17");
+        haloRect.setAttribute("rx", "3");
+        haloRect.setAttribute("transform", "rotate(45)");
 
-      var dot = document.createElementNS(NS, "circle");
-      dot.setAttribute("class", "fp-pin-dot");
-      dot.setAttribute("r", "5.2");
+        var dotRect = document.createElementNS(NS, "rect");
+        dotRect.setAttribute("class", "fp-pin-dot");
+        dotRect.setAttribute("x", "-4.6");
+        dotRect.setAttribute("y", "-4.6");
+        dotRect.setAttribute("width", "9.2");
+        dotRect.setAttribute("height", "9.2");
+        dotRect.setAttribute("rx", "1.6");
+        dotRect.setAttribute("transform", "rotate(45)");
+
+        inner.appendChild(haloRect);
+        inner.appendChild(dotRect);
+      } else {
+        var halo = document.createElementNS(NS, "circle");
+        halo.setAttribute("class", "fp-pin-halo");
+        halo.setAttribute("r", "10.5");
+
+        var dot = document.createElementNS(NS, "circle");
+        dot.setAttribute("class", "fp-pin-dot");
+        dot.setAttribute("r", "5");
+
+        inner.appendChild(halo);
+        inner.appendChild(dot);
+      }
 
       var label = document.createElementNS(NS, "text");
       label.setAttribute("class", "fp-pin-label");
-      label.setAttribute("x", "9");
-      label.setAttribute("y", "4");
+      if (s.labelPos === "left") {
+        label.setAttribute("x", "-9");
+        label.setAttribute("y", "4");
+        label.setAttribute("text-anchor", "end");
+      } else {
+        label.setAttribute("x", "9");
+        label.setAttribute("y", "4");
+        label.setAttribute("text-anchor", "start");
+      }
       label.textContent = s.short || s.place;
 
-      inner.appendChild(halo);
-      inner.appendChild(dot);
       inner.appendChild(label);
       root.appendChild(inner);
       gPins.appendChild(root);
@@ -738,7 +955,7 @@
   svg.addEventListener("pointercancel", endDrag);
 
   function zoomBy(factor, cx, cy) {
-    var nextScale = Math.max(1.0, Math.min(6.5, cam.scale * factor));
+    var nextScale = Math.max(1.0, Math.min(7.0, cam.scale * factor));
     var ratio = nextScale / cam.scale;
     cam.tx = cx - (cx - cam.tx) * ratio;
     cam.ty = cy - (cy - cam.ty) * ratio;
@@ -760,20 +977,34 @@
     zoomBy(1 / 1.35, W / 2, H / 2);
   });
   document.getElementById("fp-zoom-reset").addEventListener("click", function () {
+    setKind("all");
     setRegion("all");
   });
 
+  function setKind(kind) {
+    activeKind = kind;
+    document.querySelectorAll(".fp-kind-tabs .fp-btn").forEach(function (b) {
+      var bk = b.getAttribute("data-kind");
+      b.classList.remove("is-active", "is-active-life");
+      if (bk === kind) b.classList.add(kind === "life" ? "is-active-life" : "is-active");
+    });
+    applyFilters();
+  }
+
   function setRegion(region) {
+    activeRegion = region;
     document.querySelectorAll(".fp-tabs .fp-btn").forEach(function (b) {
       b.classList.toggle("is-active", b.getAttribute("data-region") === region);
     });
-    document.querySelectorAll(".fp-card").forEach(function (c) {
-      var show = region === "all" || c.getAttribute("data-region") === region;
-      c.style.display = show ? "" : "none";
-    });
     animateCam(PRESETS[region] || PRESETS.all, 450);
+    applyFilters();
   }
 
+  document.querySelectorAll(".fp-kind-tabs .fp-btn").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      setKind(btn.getAttribute("data-kind"));
+    });
+  });
   document.querySelectorAll(".fp-tabs .fp-btn").forEach(function (btn) {
     btn.addEventListener("click", function () {
       setRegion(btn.getAttribute("data-region"));
@@ -783,12 +1014,13 @@
   document.querySelectorAll("[data-locate]").forEach(function (el) {
     el.addEventListener("click", function () {
       var id = el.getAttribute("data-locate");
+      var s = stopMap[id];
+      if (s && activeKind !== "all" && activeKind !== s.kind) setKind("all");
       selectStop(id, true);
       document.getElementById("fp-map-anchor").scrollIntoView({ behavior: "smooth", block: "center" });
     });
   });
 
-  // Load local vector world map
   fetch("/data/world-map.json")
     .then(function (res) { return res.json(); })
     .then(function (mapData) {
@@ -805,7 +1037,7 @@
       gCountries.appendChild(frag);
       renderRoutesAndPins();
       if (selectedId) selectStop(selectedId, false);
-      applyTransform();
+      applyFilters();
     });
 })();
 </script>

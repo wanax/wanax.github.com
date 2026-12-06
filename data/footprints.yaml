@@ -313,6 +313,7 @@ stops:
     lat: 40.74
     lon: -74.03
     anchor: true
+    image: "/footprints/nyc-hoboken.jpg"
     quote: "哈德逊河畔的小镇 Hoboken，50 刀二手闪电单车压过秋叶，百老汇初看《歌剧魅影》。"
     summary: "刚到美国的秋天见闻与心境：在曼哈顿对岸求学、看百老汇歌剧、吐槽精酿菜单并思念旧友。"
     posts:

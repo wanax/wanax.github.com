@@ -194,6 +194,7 @@ stops:
     lat: 47.61
     lon: -122.33
     anchor: true
+    image: "/canada/big.jpg"
     quote: "说西雅图很漂亮很好玩，还能飞钓顺便喂熊——后来成了每次出发的起点。"
     summary: "2021 年文字里憧憬的新城，如今成了常居地与飞往阿拉斯加、落基山、美西大环线的起点。"
     posts:
@@ -232,6 +233,7 @@ stops:
     lat: 24.56
     lon: -81.78
     anchor: true
+    image: "/footprints/us-roadtrip.jpg"
     quote: "北上缅因吃龙虾，西去大峡谷看日落，年底从新奥尔良南下迈阿密大沼泽与 Key West 跨年。"
     summary: "2020 年底一路南下佛州跨年，体验迈阿密大沼泽草上飞铁船与“生死看淡”的佛州风情。"
     gridSummary: "2020 年横跨美国的疫情漫游：波士顿北上缅因露营吃龙虾、凤凰城赴大峡谷看日落、新奥尔良自驾佛州大沼泽与 Key West 跨年。"
@@ -554,6 +556,7 @@ stops:
     lon: 113.94
     anchor: true
     labelPos: "left"
+    image: "/footprints/shenzhen.jpg"
     quote: "深大北馆的露天泳池、深南大道的风、华强北的人潮与海岸城的第一份工作。"
     summary: "贯穿整个大学与初入职场岁月的南方主场：骑行梧桐山、夏日游泳、秋日肠粉与东莞珠海深夜聚饮。"
     posts:
@@ -625,6 +628,7 @@ stops:
     lat: 50.24
     lon: 120.18
     anchor: true
+    image: "/footprints/erguna.jpg"
     quote: "冬夜烤着暖气开盏小黄灯重读《额尔古纳河右岸》，跟老奶奶一起着急那染病的小鹿，拥被入睡。"
     summary: "连读齐邦媛《巨流河》、萧红《呼兰河传》、龙应台《大江大海》与迟子建《额尔古纳河右岸》。"
     posts:
@@ -644,6 +648,7 @@ stops:
     lon: 2.35
     anchor: true
     labelPos: "left"
+    image: "/footprints/paris.jpg"
     quote: "黄金时代的晨光就在那里，但巴黎的午夜不是谁都能碰上——但别忘了，now is now。"
     summary: "从午夜巴黎聊到苏格拉底、柏拉图、孔丘与东西方神话，思辨人们为何总向往记忆中的黄金时代。"
     posts:
@@ -662,6 +667,7 @@ stops:
     lat: 48.21
     lon: 16.37
     anchor: true
+    image: "/footprints/vienna-london.png"
     quote: "当社会本身是暴君时——读密尔《论自由》、哈耶克《自由秩序原理》与王小波《沉默的大多数》。"
     summary: "在约翰·密尔、哈耶克与王小波的思想坐标间，思辨道德、自发秩序与个人自由的边界。"
     posts:

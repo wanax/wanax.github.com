@@ -51,7 +51,7 @@ favicon = "static/favicon.png"
   showTableOfContents = true
   showTaxonomies = true
   showWordCount = false
-  showComments = false
+  showComments = true
   # sharingLinks = ["facebook", "twitter", "mastodon", "pinterest", "reddit", "linkedin", "email"]
 
 [list]
@@ -82,3 +82,11 @@ favicon = "static/favicon.png"
   # bing = ""
   # pinterest = ""
   # yandex = ""
+
+[giscus]
+  repo = "wanax/wanax.github.com"
+  repoId = "MDEwOlJlcG9zaXRvcnkxNzY1MzE5Nw=="
+  category = "Announcements"
+  categoryId = "DIC_kwDOAQ1dzc4DMyLR"
+  mapping = "pathname"
+  lang = "zh-CN"

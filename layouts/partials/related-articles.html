@@ -1,0 +1,204 @@
+{{ if eq .Section "posts" }}
+  {{ $related := slice }}
+  {{ with .Site.RegularPages.Related . }}
+    {{ $related = first 3 (where . "Section" "posts") }}
+  {{ end }}
+  {{ if lt (len $related) 3 }}
+    {{ $seen := slice .RelPermalink }}
+    {{ range $related }}{{ $seen = $seen | append .RelPermalink }}{{ end }}
+    {{ range (where .Site.RegularPages "Section" "posts") }}
+      {{ if and (lt (len $related) 3) (not (in $seen .RelPermalink)) }}
+        {{ $related = $related | append . }}
+        {{ $seen = $seen | append .RelPermalink }}
+      {{ end }}
+    {{ end }}
+  {{ end }}
+
+  <style>
+    .sw-related-wrap {
+      margin-top: 2.2rem;
+      padding-top: 1.4rem;
+      border-top: 1px dotted rgba(148, 163, 184, 0.45);
+    }
+    .sw-related-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 0.9rem;
+    }
+    .sw-related-title {
+      font-size: 1rem;
+      font-weight: 700;
+      margin: 0;
+    }
+    .sw-related-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0.85rem;
+    }
+    @media (max-width: 640px) {
+      .sw-related-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+    .sw-rel-card {
+      display: flex;
+      flex-direction: column;
+      border-radius: 0.7rem;
+      overflow: hidden;
+      text-decoration: none;
+      border: 1px solid rgba(148, 163, 184, 0.28);
+      background: rgba(255, 255, 255, 0.6);
+      transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+    }
+    html.dark .sw-rel-card {
+      background: rgba(30, 41, 59, 0.48);
+      border-color: rgba(148, 163, 184, 0.18);
+    }
+    .sw-rel-card:hover {
+      transform: translateY(-2px);
+      border-color: rgba(2, 132, 199, 0.55);
+      box-shadow: 0 8px 20px rgba(15, 23, 42, 0.08);
+    }
+    .sw-rel-thumb {
+      aspect-ratio: 16 / 10;
+      overflow: hidden;
+      background: rgba(14, 116, 144, 0.08);
+    }
+    .sw-rel-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .sw-rel-body {
+      padding: 0.65rem 0.75rem 0.75rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+    }
+    .sw-rel-name {
+      font-size: 0.9rem;
+      font-weight: 600;
+      line-height: 1.35;
+    }
+    .sw-rel-meta {
+      font-size: 0.75rem;
+      color: #64748b;
+    }
+    html.dark .sw-rel-meta { color: #94a3b8; }
+
+    .sw-sub-box {
+      margin-top: 1.5rem;
+      padding: 0.95rem 1.15rem;
+      border-radius: 0.75rem;
+      border: 1px solid rgba(14, 116, 144, 0.22);
+      background: rgba(14, 116, 144, 0.06);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+    html.dark .sw-sub-box {
+      border-color: rgba(56, 189, 248, 0.22);
+      background: rgba(56, 189, 248, 0.07);
+    }
+    .sw-sub-text {
+      font-size: 0.86rem;
+      line-height: 1.5;
+      margin: 0;
+    }
+    .sw-sub-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      align-items: center;
+    }
+    .sw-sub-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.32rem;
+      padding: 0.32rem 0.75rem;
+      border-radius: 0.45rem;
+      font-size: 0.8rem;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .sw-sub-btn-primary {
+      background: #0284c7;
+      color: #fff !important;
+      border: 1px solid #0284c7;
+    }
+    .sw-sub-btn-primary:hover {
+      background: #0369a1;
+    }
+    .sw-sub-btn-ghost {
+      background: transparent;
+      color: inherit;
+      border: 1px solid rgba(148, 163, 184, 0.45);
+    }
+    .sw-sub-btn-ghost:hover {
+      border-color: #0284c7;
+      color: #0284c7;
+    }
+  </style>
+
+  {{ if $related }}
+    <section class="sw-related-wrap" aria-label="延伸阅读">
+      <div class="sw-related-head">
+        <h2 class="sw-related-title text-neutral-800 dark:text-neutral">延伸阅读</h2>
+        <a href="/footprints/" class="text-xs text-primary-600 hover:underline dark:text-primary-400">查看足迹地图 &rarr;</a>
+      </div>
+      <div class="sw-related-grid">
+        {{ range $related }}
+          {{ $thumb := "" }}
+          {{ with .Params.images }}{{ $thumb = index . 0 }}{{ end }}
+          <a class="sw-rel-card" href="{{ .RelPermalink }}">
+            {{ if $thumb }}
+              <div class="sw-rel-thumb">
+                <img class="no-lightbox" src="{{ $thumb }}" alt="{{ .Title }}" loading="lazy" />
+              </div>
+            {{ end }}
+            <div class="sw-rel-body">
+              <span class="sw-rel-name text-neutral-900 dark:text-neutral">{{ .Title | emojify }}</span>
+              <span class="sw-rel-meta">
+                {{ .Date.Format "2006-01-02" }}{{ with .Params.categories }} · {{ index . 0 }}{{ end }}
+              </span>
+            </div>
+          </a>
+        {{ end }}
+      </div>
+    </section>
+  {{ end }}
+
+  <div class="sw-sub-box">
+    <p class="sw-sub-text text-neutral-700 dark:text-neutral-200">
+      <strong>订阅「陋室」更新</strong>：一年只写几篇认真的游记与随笔，支持通过 RSS 阅读器（Follow / Feedly / NetNewsWire 等）追踪新文。
+    </p>
+    <div class="sw-sub-actions">
+      <a class="sw-sub-btn sw-sub-btn-primary" href="/index.xml" target="_blank" rel="noopener noreferrer">RSS 订阅</a>
+      <button type="button" class="sw-sub-btn sw-sub-btn-ghost" id="sw-copy-rss" data-rss="{{ "index.xml" | absURL }}">复制 RSS 地址</button>
+    </div>
+  </div>
+  <script>
+    (function () {
+      var btn = document.getElementById("sw-copy-rss");
+      if (!btn) return;
+      btn.addEventListener("click", function () {
+        var url = btn.getAttribute("data-rss");
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(url).then(function () {
+            var old = btn.textContent;
+            btn.textContent = "已复制 RSS 链接";
+            setTimeout(function () { btn.textContent = old; }, 2200);
+          });
+        } else {
+          window.prompt("复制下方 RSS 订阅地址：", url);
+        }
+      });
+    })();
+  </script>
+{{ end }}

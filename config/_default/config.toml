@@ -14,3 +14,17 @@ googleAnalytics = "G-KRH98BW32G"
 [outputs]
   home = ["HTML", "RSS", "JSON"]
 
+[related]
+  includeNewer = true
+  threshold = 50
+  toLower = true
+  [[related.indices]]
+    name = "categories"
+    weight = 100
+  [[related.indices]]
+    name = "tags"
+    weight = 80
+  [[related.indices]]
+    name = "date"
+    weight = 10
+

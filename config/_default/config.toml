@@ -1,0 +1,16 @@
+# -- Site Configuration --
+# Refer to the theme docs for more details about each of these parameters.
+# https://jpanther.github.io/congo/docs/getting-started/
+
+baseURL = "https://sonnewilling.com/"
+defaultContentLanguage = "en"
+
+enableRobotsTXT = true
+paginate = 10
+summaryLength = 0
+
+googleAnalytics = "G-KRH98BW32G"
+
+[outputs]
+  home = ["HTML", "RSS", "JSON"]
+

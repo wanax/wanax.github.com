@@ -1,0 +1,13 @@
+baseURL = 'https://sonnewilling.com/'
+languageCode = 'en-us'
+title = '陋室'
+
+[params]
+  title = "陋室"
+  # description = "Call me Jane"
+  profilePicture = "web/avatar.png"
+  favicon = "web/favicon.png"
+  customCss = []
+  customJs = []
+  displayMode = "dark"
+  images = ['images/profile.png']

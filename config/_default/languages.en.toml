@@ -1,0 +1,21 @@
+languageCode = "en"
+languageName = "English"
+languageDirection = "ltr"
+weight = 1
+
+title = "陋室"
+
+[author]
+  name = "陋室"
+  image = "avatar.png"
+  headline = "碌碌三十余载,自思无益于国家,每念及此,万念俱灰"
+  bio = "sonnewilling.com"
+  links = [
+    { twitter = "https://sonnewilling.com" }
+  ]
+
+[params]
+  dateFormat = "2 January 2006"
+
+  # mainSections = ["section1", "section2"]
+  description = "My awesome website"

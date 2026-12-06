@@ -4,9 +4,12 @@
 {{ $routes := $fp.routes }}
 {{ $travelCount := 0 }}
 {{ $lifeCount := 0 }}
+{{ $readCount := 0 }}
 {{ $uniqPosts := slice }}
 {{ range $stops }}
-  {{ if eq .kind "travel" }}{{ $travelCount = add $travelCount 1 }}{{ else }}{{ $lifeCount = add $lifeCount 1 }}{{ end }}
+  {{ if eq .kind "travel" }}{{ $travelCount = add $travelCount 1 }}
+  {{ else if eq .kind "life" }}{{ $lifeCount = add $lifeCount 1 }}
+  {{ else if eq .kind "read" }}{{ $readCount = add $readCount 1 }}{{ end }}
   {{ range .posts }}
     {{ if not (in $uniqPosts .url) }}{{ $uniqPosts = $uniqPosts | append .url }}{{ end }}
   {{ end }}
@@ -45,6 +48,16 @@
     background: rgba(245, 158, 11, 0.14);
     color: #fcd34d;
     border-color: rgba(245, 158, 11, 0.28);
+  }
+  .fp-pill-read {
+    background: rgba(5, 150, 105, 0.1);
+    color: #047857;
+    border-color: rgba(5, 150, 105, 0.25);
+  }
+  html.dark .fp-pill-read {
+    background: rgba(16, 185, 129, 0.14);
+    color: #6ee7b7;
+    border-color: rgba(16, 185, 129, 0.28);
   }
 
   .fp-controls {
@@ -97,6 +110,18 @@
     background: #d97706;
     border-color: #d97706;
     color: #fff !important;
+  }
+  .fp-btn.is-active-read {
+    background: #059669;
+    border-color: #059669;
+    color: #fff !important;
+  }
+  .fp-btn.is-active .fp-swatch-circle,
+  .fp-btn.is-active-life .fp-swatch-diamond {
+    background: #fff !important;
+  }
+  .fp-btn.is-active-read .fp-swatch-triangle {
+    border-bottom-color: #fff;
   }
   .fp-zoom-btn {
     width: 32px;
@@ -184,6 +209,8 @@
   }
   .fp-pin.is-life .fp-pin-halo { fill: rgba(217, 119, 6, 0.26); }
   .fp-pin.is-life .fp-pin-dot { fill: #d97706; }
+  .fp-pin.is-read .fp-pin-halo { fill: rgba(5, 150, 105, 0.26); }
+  .fp-pin.is-read .fp-pin-dot { fill: #059669; }
 
   .fp-pin.is-selected .fp-pin-dot {
     fill: #e11d48 !important;
@@ -247,6 +274,14 @@
     border-radius: 1.5px;
     display: inline-block;
   }
+  .fp-swatch-triangle {
+    width: 0;
+    height: 0;
+    border-left: 5px solid transparent;
+    border-right: 5px solid transparent;
+    border-bottom: 9px solid #059669;
+    display: inline-block;
+  }
 
   /* Docked horizontal detail bar beneath map (zero pin occlusion) */
   .fp-popup {
@@ -287,6 +322,13 @@
     background: linear-gradient(135deg, #451a03 0%, #92400e 45%, #1e293b 100%);
     color: #fef3c7;
     position: relative;
+  }
+  .fp-typo-cover.is-read {
+    background: linear-gradient(135deg, #064e3b 0%, #0f766e 48%, #0f172a 100%);
+    color: #d1fae5;
+  }
+  .fp-typo-cover.is-read .fp-typo-quote {
+    color: rgba(209, 250, 229, 0.96);
   }
   .fp-typo-coords {
     position: absolute;
@@ -344,6 +386,14 @@
     background: rgba(245, 158, 11, 0.18);
     color: #fcd34d;
   }
+  .fp-kind-tag-read {
+    background: rgba(5, 150, 105, 0.14);
+    color: #047857;
+  }
+  html.dark .fp-kind-tag-read {
+    background: rgba(16, 185, 129, 0.18);
+    color: #6ee7b7;
+  }
 
   .fp-popup-body {
     padding: 0.95rem 1.2rem;
@@ -394,6 +444,12 @@
   .fp-post-link.is-life:hover {
     background: #b45309;
   }
+  .fp-post-link.is-read {
+    background: #059669;
+  }
+  .fp-post-link.is-read:hover {
+    background: #047857;
+  }
 
   @media (max-width: 640px) {
     .fp-popup { flex-direction: column; }
@@ -435,6 +491,9 @@
   }
   .fp-card.is-life:hover {
     border-color: rgba(217, 119, 6, 0.55);
+  }
+  .fp-card.is-read:hover {
+    border-color: rgba(5, 150, 105, 0.55);
   }
   .fp-card.is-selected {
     border-color: #e11d48 !important;
@@ -507,12 +566,13 @@
   <header>
     <h1 class="mt-0 text-4xl font-extrabold text-neutral-900 dark:text-neutral">{{ .Title }}</h1>
     <p class="mt-2 text-base text-neutral-600 dark:text-neutral-300">
-      十六年行迹与生活图鉴：蓝色圆点记录「游记 · 在路上」的每一段旅途站点，琥珀菱形标记「漫想 · 生活印记」里散落在故乡、深圳与北美东西岸的时光片段。
+      十六年行迹、生活与阅读图鉴：蓝色圆点记录「游记 · 在路上」，琥珀菱形标记「漫想 · 生活印记」，翡翠三角点亮「书影 · 纸上远行」里的精神远方。
     </p>
     <div class="fp-stats">
       <span class="fp-pill">2010 – 2025 · 16 年图鉴</span>
       <span class="fp-pill">● 游记 · 在路上：{{ $travelCount }} 站</span>
       <span class="fp-pill fp-pill-life">◆ 漫想 · 生活印记：{{ $lifeCount }} 处</span>
+      <span class="fp-pill fp-pill-read">▲ 书影 · 纸上远行：{{ $readCount }} 处</span>
       <span class="fp-pill">关联 {{ len $uniqPosts }} 篇文章</span>
     </div>
   </header>
@@ -523,6 +583,7 @@
         <button type="button" class="fp-btn is-active" data-kind="all">全部足迹 ({{ len $stops }})</button>
         <button type="button" class="fp-btn" data-kind="travel"><span class="fp-swatch-circle" style="background:#0284c7;"></span>游记 · 在路上 ({{ $travelCount }})</button>
         <button type="button" class="fp-btn" data-kind="life"><span class="fp-swatch-diamond" style="background:#d97706;"></span>漫想 · 生活印记 ({{ $lifeCount }})</button>
+        <button type="button" class="fp-btn" data-kind="read"><span class="fp-swatch-triangle"></span>书影 · 纸上远行 ({{ $readCount }})</button>
       </div>
       <div class="fp-zoom-group">
         <button type="button" class="fp-btn fp-zoom-btn" id="fp-zoom-in" title="放大">+</button>
@@ -536,12 +597,13 @@
         <button type="button" class="fp-btn" data-region="asia">中国与亚洲</button>
         <button type="button" class="fp-btn" data-region="na">北美全景</button>
         <button type="button" class="fp-btn" data-region="us">美国东西岸</button>
+        <button type="button" class="fp-btn" data-region="eu">欧洲 · 书影</button>
       </div>
     </div>
   </div>
 
   <div class="fp-map-shell" id="fp-map-anchor">
-    <svg id="fp-svg" class="fp-svg" viewBox="0 0 1000 500" preserveAspectRatio="xMidYMid meet" role="img" aria-label="陋室旅途与生活足迹世界地图">
+    <svg id="fp-svg" class="fp-svg" viewBox="0 0 1000 500" preserveAspectRatio="xMidYMid meet" role="img" aria-label="陋室旅途、生活与阅读足迹世界地图">
       <g id="fp-viewport">
         <g id="fp-countries"></g>
         <g id="fp-routes"></g>
@@ -550,9 +612,10 @@
     </svg>
 
     <div class="fp-legend">
-      <span class="fp-legend-item"><span class="fp-swatch-circle" style="background:#0284c7;"></span>游记 · 在路上</span>
-      <span class="fp-legend-item"><span class="fp-swatch-diamond" style="background:#d97706;"></span>漫想 · 生活印记</span>
-      <span class="fp-legend-item"><span class="fp-swatch-circle" style="background:#e11d48;"></span>当前选中</span>
+      <span class="fp-legend-item"><span class="fp-swatch-circle" style="background:#0284c7;"></span>游记</span>
+      <span class="fp-legend-item"><span class="fp-swatch-diamond" style="background:#d97706;"></span>漫想</span>
+      <span class="fp-legend-item"><span class="fp-swatch-triangle"></span>书影</span>
+      <span class="fp-legend-item"><span class="fp-swatch-circle" style="background:#e11d48;"></span>选中</span>
     </div>
 
     <div class="fp-popup" id="fp-popup">
@@ -574,7 +637,7 @@
       </div>
     </div>
   </div>
-  <p class="fp-hint">提示：支持滚轮缩放、拖拽漫游地图；可按「游记 / 漫想」切换图层，或点击下方卡片一键飞往对应坐标。</p>
+  <p class="fp-hint">提示：支持滚轮缩放、拖拽漫游地图；可按「游记 / 漫想 / 书影」切换图层，或点击下方卡片一键飞往对应坐标。</p>
 
   <div class="fp-section-head">
     <h2 class="text-2xl font-bold text-neutral-900 dark:text-neutral m-0">足迹与漫想时间线</h2>
@@ -584,17 +647,18 @@
   <div class="fp-grid" id="fp-grid">
     {{ range $stops }}
       {{ $isLife := eq .kind "life" }}
-      <article class="fp-card {{ if $isLife }}is-life{{ end }}" data-id="{{ .id }}" data-kind="{{ .kind }}" data-region="{{ .region }}" data-subregion="{{ .subregion }}">
+      {{ $isRead := eq .kind "read" }}
+      <article class="fp-card {{ if $isLife }}is-life{{ else if $isRead }}is-read{{ end }}" data-id="{{ .id }}" data-kind="{{ .kind }}" data-region="{{ .region }}" data-subregion="{{ .subregion }}">
         <div class="fp-card-thumb" data-locate="{{ .id }}">
           {{ if .image }}
             <img class="no-lightbox" src="{{ .image }}" alt="{{ .place }}" loading="lazy" />
           {{ else }}
-            <div class="fp-typo-cover">
+            <div class="fp-typo-cover {{ if $isRead }}is-read{{ end }}">
               <p class="fp-typo-quote">{{ .quote | default .summary }}</p>
               <span class="fp-typo-coords">{{ printf "%.2f°, %.2f°" .lat .lon }}</span>
             </div>
           {{ end }}
-          <span class="fp-popup-badge">{{ .date }} · {{ if $isLife }}漫想{{ else }}游记{{ end }}</span>
+          <span class="fp-popup-badge">{{ .date }} · {{ if $isLife }}漫想{{ else if $isRead }}书影{{ else }}游记{{ end }}</span>
         </div>
         <div class="fp-card-body">
           <h3 class="fp-card-title text-neutral-900 dark:text-neutral">{{ .place }}</h3>
@@ -602,7 +666,7 @@
           <div class="fp-card-actions">
             <div class="fp-popup-links">
               {{ range .posts }}
-                <a class="fp-post-link {{ if $isLife }}is-life{{ end }}" href="{{ .url }}">{{ .title }} &rarr;</a>
+                <a class="fp-post-link {{ if $isLife }}is-life{{ else if $isRead }}is-read{{ end }}" href="{{ .url }}">{{ .title }} &rarr;</a>
               {{ end }}
             </div>
             <button type="button" class="fp-locate-btn" data-locate="{{ .id }}">定位</button>
@@ -660,9 +724,10 @@
   var cam = { scale: 1.04, tx: -22, ty: -10 };
   var PRESETS = {
     all:  { scale: 1.04, tx: -22,   ty: -10  },
-    asia: { scale: 2.85, tx: -520,  ty: -265 },
+    asia: { scale: 2.65, tx: -465,  ty: -230 },
     na:   { scale: 2.25, tx: -1245, ty: -92  },
-    us:   { scale: 3.45, tx: -2285, ty: -400 }
+    us:   { scale: 3.45, tx: -2285, ty: -400 },
+    eu:   { scale: 4.0,  tx: 45,    ty: -355 }
   };
 
   var activeKind = "all";
@@ -744,6 +809,7 @@
     });
 
     var isLife = s.kind === "life";
+    var isRead = s.kind === "read";
     if (s.image) {
       popupImg.style.display = "block";
       popupTypo.style.display = "none";
@@ -752,19 +818,28 @@
     } else {
       popupImg.style.display = "none";
       popupTypo.style.display = "flex";
+      popupTypo.className = "fp-typo-cover" + (isRead ? " is-read" : "");
       popupQuote.textContent = s.quote || s.summary;
       popupCoords.textContent = s.lat.toFixed(2) + "°, " + s.lon.toFixed(2) + "°";
     }
     popupBadge.textContent = s.date + " · " + s.country;
     popupTitle.textContent = s.place;
-    popupKindTag.textContent = isLife ? "◆ 漫想 · 生活印记" : "● 游记 · 在路上";
-    popupKindTag.className = "fp-kind-tag " + (isLife ? "fp-kind-tag-life" : "fp-kind-tag-travel");
+    if (isLife) {
+      popupKindTag.textContent = "◆ 漫想 · 生活印记";
+      popupKindTag.className = "fp-kind-tag fp-kind-tag-life";
+    } else if (isRead) {
+      popupKindTag.textContent = "▲ 书影 · 纸上远行";
+      popupKindTag.className = "fp-kind-tag fp-kind-tag-read";
+    } else {
+      popupKindTag.textContent = "● 游记 · 在路上";
+      popupKindTag.className = "fp-kind-tag fp-kind-tag-travel";
+    }
     popupSummary.textContent = s.summary;
 
     popupLinks.innerHTML = "";
     (s.posts || []).forEach(function (post) {
       var a = document.createElement("a");
-      a.className = "fp-post-link" + (isLife ? " is-life" : "");
+      a.className = "fp-post-link" + (isLife ? " is-life" : (isRead ? " is-read" : ""));
       a.href = post.url;
       a.innerHTML = post.title + " &rarr;";
       popupLinks.appendChild(a);
@@ -852,9 +927,10 @@
 
     stops.forEach(function (s) {
       var isLife = s.kind === "life";
+      var isRead = s.kind === "read";
       var pt = proj(s.lon, s.lat);
       var root = document.createElementNS(NS, "g");
-      root.setAttribute("class", "fp-pin" + (isLife ? " is-life" : " is-travel"));
+      root.setAttribute("class", "fp-pin" + (isLife ? " is-life" : (isRead ? " is-read" : " is-travel")));
       root.setAttribute("transform", "translate(" + pt.x.toFixed(1) + "," + pt.y.toFixed(1) + ")");
 
       var inner = document.createElementNS(NS, "g");
@@ -880,6 +956,17 @@
 
         inner.appendChild(haloRect);
         inner.appendChild(dotRect);
+      } else if (isRead) {
+        var haloTri = document.createElementNS(NS, "polygon");
+        haloTri.setAttribute("class", "fp-pin-halo");
+        haloTri.setAttribute("points", "0,-12 11,8 -11,8");
+
+        var dotTri = document.createElementNS(NS, "polygon");
+        dotTri.setAttribute("class", "fp-pin-dot");
+        dotTri.setAttribute("points", "0,-6.5 6,4.5 -6,4.5");
+
+        inner.appendChild(haloTri);
+        inner.appendChild(dotTri);
       } else {
         var halo = document.createElementNS(NS, "circle");
         halo.setAttribute("class", "fp-pin-halo");
@@ -985,8 +1072,10 @@
     activeKind = kind;
     document.querySelectorAll(".fp-kind-tabs .fp-btn").forEach(function (b) {
       var bk = b.getAttribute("data-kind");
-      b.classList.remove("is-active", "is-active-life");
-      if (bk === kind) b.classList.add(kind === "life" ? "is-active-life" : "is-active");
+      b.classList.remove("is-active", "is-active-life", "is-active-read");
+      if (bk === kind) {
+        b.classList.add(kind === "life" ? "is-active-life" : (kind === "read" ? "is-active-read" : "is-active"));
+      }
     });
     applyFilters();
   }

@@ -1,4 +1,4 @@
-# 陋室足迹地图数据源（支持双图层：kind = "travel" 游记·在路上 / "life" 漫想·生活印记）
+# 陋室足迹地图数据源（支持三图层：kind = "travel" 游记·在路上 / "life" 漫想·生活印记 / "read" 书影·纸上远行）
 # 以后写完新文章，只需在 stops 中按格式追加条目即可自动出现在地图与时间线中。
 
 routes:
@@ -587,3 +587,77 @@ stops:
         url: "/posts/2010-02-18-bai-nian/"
       - title: "行走"
         url: "/posts/2016-11-24-xing-zou/"
+
+  # ================= 书影 · 纸上远行（Read 全部 4 篇读书随笔） =================
+  - id: "read-altay-yining"
+    kind: "read"
+    place: "新疆 · 伊宁 & 阿勒泰（书影）"
+    short: "伊宁 / 阿勒泰"
+    country: "中国"
+    region: "asia"
+    subregion: "asia"
+    year: 2014
+    date: "2014.08 · 读李娟 / 刘亮程"
+    lat: 43.92
+    lon: 81.33
+    labelPos: "left"
+    quote: "坐在伊宁两层小楼的露天台阶上吃馕晒太阳看书，李娟是跃动在广袤戈壁上的鲜活火焰。"
+    summary: "读李娟《我的阿勒泰》与刘亮程《一个人的村庄》《库车行》，回望那趟八千里尘与土的西北之行。"
+    posts:
+      - title: "阿勒泰的角落"
+        url: "/posts/2014-08-02-a-le-tai-de-jiao-luo/"
+
+  - id: "read-erguna-hulan"
+    kind: "read"
+    place: "东北 · 额尔古纳河 & 呼兰河（书影）"
+    short: "额尔古纳河"
+    country: "中国"
+    region: "asia"
+    subregion: "asia"
+    year: 2013
+    date: "2013.11 · 读女先生们"
+    lat: 50.24
+    lon: 120.18
+    anchor: true
+    quote: "冬夜烤着暖气开盏小黄灯重读《额尔古纳河右岸》，跟老奶奶一起着急那染病的小鹿，拥被入睡。"
+    summary: "连读齐邦媛《巨流河》、萧红《呼兰河传》、龙应台《大江大海》与迟子建《额尔古纳河右岸》。"
+    posts:
+      - title: "女先生们的书"
+        url: "/posts/2013-11-20-nu-xian-sheng-men-de-shu/"
+
+  - id: "read-paris"
+    kind: "read"
+    place: "法国 · 午夜巴黎（书影）"
+    short: "巴黎"
+    country: "法国"
+    region: "eu"
+    subregion: "eu"
+    year: 2012
+    date: "2012.01 · 午夜巴黎"
+    lat: 48.86
+    lon: 2.35
+    anchor: true
+    labelPos: "left"
+    quote: "黄金时代的晨光就在那里，但巴黎的午夜不是谁都能碰上——但别忘了，now is now。"
+    summary: "从午夜巴黎聊到苏格拉底、柏拉图、孔丘与东西方神话，思辨人们为何总向往记忆中的黄金时代。"
+    posts:
+      - title: "黄金时代的午夜巴黎"
+        url: "/posts/2012-01-05-huang-jin-shi-dai-de-wu-ye-ba-li/"
+
+  - id: "read-vienna-london"
+    kind: "read"
+    place: "奥地利 & 英国 · 维也纳 / 伦敦（书影）"
+    short: "维也纳 / 伦敦"
+    country: "欧洲"
+    region: "eu"
+    subregion: "eu"
+    year: 2010
+    date: "2010.12 · 读密尔与哈耶克"
+    lat: 48.21
+    lon: 16.37
+    anchor: true
+    quote: "当社会本身是暴君时——读密尔《论自由》、哈耶克《自由秩序原理》与王小波《沉默的大多数》。"
+    summary: "在约翰·密尔、哈耶克与王小波的思想坐标间，思辨道德、自发秩序与个人自由的边界。"
+    posts:
+      - title: "道德与自由"
+        url: "/posts/2010-12-28-dao-de-yu-zi-you/"

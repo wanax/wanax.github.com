@@ -585,6 +585,7 @@ stops:
     lat: 36.67
     lon: 117.00
     anchor: true
+    image: "/footprints/shandong.jpg"
     quote: "拱门里还是一样的景色，马扎蒲扇三五成群，飞过一个季节的距离回家过年。"
     summary: "北方故乡的春节拜年、送家堂、绿皮硬卧归乡路，以及与姥姥姥爷在院门口乘凉的温暖记忆。"
     posts:
@@ -610,6 +611,7 @@ stops:
     lat: 43.92
     lon: 81.33
     labelPos: "left"
+    image: "/footprints/altay-yining.jpg"
     quote: "坐在伊宁两层小楼的露天台阶上吃馕晒太阳看书，李娟是跃动在广袤戈壁上的鲜活火焰。"
     summary: "读李娟《我的阿勒泰》与刘亮程《一个人的村庄》《库车行》，回望那趟八千里尘与土的西北之行。"
     posts:

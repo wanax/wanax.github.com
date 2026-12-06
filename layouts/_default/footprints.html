@@ -648,33 +648,35 @@
 
   <div class="fp-grid" id="fp-grid">
     {{ range $stops }}
-      {{ $isLife := eq .kind "life" }}
-      {{ $isRead := eq .kind "read" }}
-      <article class="fp-card {{ if $isLife }}is-life{{ else if $isRead }}is-read{{ end }}" data-id="{{ .id }}" data-kind="{{ .kind }}" data-region="{{ .region }}" data-subregion="{{ .subregion }}">
-        <div class="fp-card-thumb" data-locate="{{ .id }}">
-          {{ if .image }}
-            <img class="no-lightbox" src="{{ .image }}" alt="{{ .place }}" loading="lazy" />
-          {{ else }}
-            <div class="fp-typo-cover {{ if $isRead }}is-read{{ end }}">
-              <p class="fp-typo-quote">{{ .quote | default .summary }}</p>
-              <span class="fp-typo-coords">{{ printf "%.2f°, %.2f°" .lat .lon }}</span>
-            </div>
-          {{ end }}
-          <span class="fp-popup-badge">{{ .date }} · {{ if $isLife }}漫想{{ else if $isRead }}书影{{ else }}游记{{ end }}</span>
-        </div>
-        <div class="fp-card-body">
-          <h3 class="fp-card-title text-neutral-900 dark:text-neutral">{{ .place }}</h3>
-          <p class="fp-card-desc">{{ .summary }}</p>
-          <div class="fp-card-actions">
-            <div class="fp-popup-links">
-              {{ range .posts }}
-                <a class="fp-post-link {{ if $isLife }}is-life{{ else if $isRead }}is-read{{ end }}" href="{{ .url }}">{{ .title }} &rarr;</a>
-              {{ end }}
-            </div>
-            <button type="button" class="fp-locate-btn" data-locate="{{ .id }}">定位</button>
+      {{ if not .hideInGrid }}
+        {{ $isLife := eq .kind "life" }}
+        {{ $isRead := eq .kind "read" }}
+        <article class="fp-card {{ if $isLife }}is-life{{ else if $isRead }}is-read{{ end }}" data-id="{{ .id }}" data-kind="{{ .kind }}" data-region="{{ .region }}" data-subregion="{{ .subregion }}">
+          <div class="fp-card-thumb" data-locate="{{ .id }}">
+            {{ if .image }}
+              <img class="no-lightbox" src="{{ .image }}" alt="{{ .gridPlace | default .place }}" loading="lazy" />
+            {{ else }}
+              <div class="fp-typo-cover {{ if $isRead }}is-read{{ end }}">
+                <p class="fp-typo-quote">{{ .quote | default .summary }}</p>
+                <span class="fp-typo-coords">{{ printf "%.2f°, %.2f°" .lat .lon }}</span>
+              </div>
+            {{ end }}
+            <span class="fp-popup-badge">{{ .date }} · {{ if $isLife }}漫想{{ else if $isRead }}书影{{ else }}游记{{ end }}</span>
           </div>
-        </div>
-      </article>
+          <div class="fp-card-body">
+            <h3 class="fp-card-title text-neutral-900 dark:text-neutral">{{ .gridPlace | default .place }}</h3>
+            <p class="fp-card-desc">{{ .gridSummary | default .summary }}</p>
+            <div class="fp-card-actions">
+              <div class="fp-popup-links">
+                {{ range .posts }}
+                  <a class="fp-post-link {{ if $isLife }}is-life{{ else if $isRead }}is-read{{ end }}" href="{{ .url }}">{{ .title }} &rarr;</a>
+                {{ end }}
+              </div>
+              <button type="button" class="fp-locate-btn" data-locate="{{ .id }}">定位</button>
+            </div>
+          </div>
+        </article>
+      {{ end }}
     {{ end }}
   </div>
 </section>
@@ -806,8 +808,9 @@
     });
     if (pinGroups[id]) gPins.appendChild(pinGroups[id].root);
 
+    var highlightCardId = s.gridGroup || id;
     document.querySelectorAll(".fp-card").forEach(function (el) {
-      el.classList.toggle("is-selected", el.getAttribute("data-id") === id);
+      el.classList.toggle("is-selected", el.getAttribute("data-id") === highlightCardId);
     });
 
     var isLife = s.kind === "life";
@@ -867,7 +870,8 @@
       r.el.style.opacity = show ? "0.82" : "0.08";
     });
 
-    document.querySelectorAll(".fp-card").forEach(function (c) {
+    var allCards = document.querySelectorAll(".fp-card");
+    allCards.forEach(function (c) {
       var k = c.getAttribute("data-kind");
       var r = c.getAttribute("data-region");
       var sr = c.getAttribute("data-subregion");
@@ -879,11 +883,11 @@
         shownCount++;
         var cid = c.getAttribute("data-id");
         if (!firstVisibleId) firstVisibleId = cid;
-        if (cid === selectedId) selectedStillVisible = true;
+        if (cid === selectedId || (stopMap[selectedId] && stopMap[selectedId].gridGroup === cid)) selectedStillVisible = true;
       }
     });
 
-    if (gridCountEl) gridCountEl.textContent = "显示 " + shownCount + " / " + stops.length + " 处";
+    if (gridCountEl) gridCountEl.textContent = "显示 " + shownCount + " / " + allCards.length + " 项";
     if (!selectedStillVisible && firstVisibleId) selectStop(firstVisibleId, false);
     else applyTransform();
   }

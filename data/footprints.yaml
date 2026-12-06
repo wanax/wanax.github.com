@@ -197,8 +197,6 @@ stops:
     quote: "说西雅图很漂亮很好玩，还能飞钓顺便喂熊——后来成了每次出发的起点。"
     summary: "2021 年文字里憧憬的新城，如今成了常居地与飞往阿拉斯加、落基山、美西大环线的起点。"
     posts:
-      - title: "天干地燥"
-        url: "/posts/2021-02-06-tian-gan-di-zao/"
       - title: "春风不老"
         url: "/posts/2024-02-09-chun-feng-bu-lao/"
       - title: "阿拉斯加的极昼"
@@ -224,23 +222,27 @@ stops:
   - id: "miami-keywest"
     kind: "life"
     place: "佛罗里达 · 迈阿密 / 大沼泽 / Key West"
+    gridPlace: "2020 美国漫游 · 缅因 / 大峡谷 / 新奥尔良 / 迈阿密 Key West"
     short: "迈阿密 / Key West"
     country: "美国"
     region: "na"
     subregion: "us"
     year: 2020
-    date: "2020.12"
+    date: "2020"
     lat: 24.56
     lon: -81.78
     anchor: true
-    quote: "大沼泽坐着破铁船吹进芦苇荡看鳄鱼，沿着海上公路去 Key West 跨年。"
+    quote: "北上缅因吃龙虾，西去大峡谷看日落，年底从新奥尔良南下迈阿密大沼泽与 Key West 跨年。"
     summary: "2020 年底一路南下佛州跨年，体验迈阿密大沼泽草上飞铁船与“生死看淡”的佛州风情。"
+    gridSummary: "2020 年横跨美国的疫情漫游：波士顿北上缅因露营吃龙虾、凤凰城赴大峡谷看日落、新奥尔良自驾佛州大沼泽与 Key West 跨年。"
     posts:
       - title: "天干地燥"
         url: "/posts/2021-02-06-tian-gan-di-zao/"
 
   - id: "new-orleans"
     kind: "life"
+    hideInGrid: true
+    gridGroup: "miami-keywest"
     place: "路易斯安那 · 新奥尔良"
     short: "新奥尔良"
     country: "美国"
@@ -258,6 +260,8 @@ stops:
 
   - id: "boston-maine"
     kind: "life"
+    hideInGrid: true
+    gridGroup: "miami-keywest"
     place: "麻省 & 缅因 · 波士顿 & 缅因海岸"
     short: "波士顿 / 缅因"
     country: "美国"
@@ -276,6 +280,8 @@ stops:
 
   - id: "phoenix-grandcanyon"
     kind: "life"
+    hideInGrid: true
+    gridGroup: "miami-keywest"
     place: "亚利桑那 · 凤凰城 & 大峡谷"
     short: "凤凰城 / 大峡谷"
     country: "美国"

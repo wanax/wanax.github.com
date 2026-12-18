@@ -37,8 +37,51 @@ routes:
     kind: "life"
     color: "#f59e0b"
     points: ["washington-dc", "nyc-hoboken", "boston-maine"]
+  - name: "2026 太平洋行迹"
+    kind: "life"
+    color: "#f59e0b"
+    points: ["portland", "seattle", "hawaii"]
 
 stops:
+  # ================= 2026 =================
+  - id: "hawaii"
+    kind: "life"
+    place: "夏威夷 · 瓦胡岛（Waikiki & 波利尼西亚）"
+    short: "夏威夷"
+    country: "美国"
+    region: "na"
+    subregion: "us"
+    year: 2026
+    date: "2026.06"
+    lat: 21.28
+    lon: -157.83
+    anchor: true
+    image: "/winter2026/cover.jpg"
+    quote: "乘着浪，踏着板子，回头看向我的教练，音容宛若我的老板，忍不住多给了点小费，算是为自己祈福。"
+    summary: "六月初赴 Waikiki 晨起冲浪、阳台饮酒晒太阳，回望波利尼西亚文化中心与南岛语族一叶扁舟的远洋浪漫。"
+    posts:
+      - title: "2026的冬天"
+        url: "/posts/2026-12-17-2026-de-dong-tian/"
+
+  - id: "portland"
+    kind: "life"
+    place: "俄勒冈 · 波特兰（Moda Center）"
+    short: "波特兰"
+    country: "美国"
+    region: "na"
+    subregion: "us"
+    year: 2025
+    date: "2025.12"
+    lat: 45.52
+    lon: -122.68
+    labelPos: "left"
+    image: "/winter2026/portland_nba.jpg"
+    quote: "中场休息大洛疯狂练习背打勾手，下半场回来库库进了九个三分砍下 31 分——兵不厌诈啊。"
+    summary: "岁末随翔哥、大致南下波特兰看开拓者对快船，看伦纳德打满全场、大洛佩兹爆砍 31 分。"
+    posts:
+      - title: "2026的冬天"
+        url: "/posts/2026-12-17-2026-de-dong-tian/"
+
   # ================= 2025 =================
   - id: "denali"
     kind: "travel"
@@ -189,19 +232,21 @@ stops:
     country: "美国"
     region: "na"
     subregion: "us"
-    year: 2021
-    date: "2021 – 2025"
+    year: 2026
+    date: "2021 – 2026"
     lat: 47.61
     lon: -122.33
     anchor: true
     image: "/canada/big.jpg"
-    quote: "说西雅图很漂亮很好玩，还能飞钓顺便喂熊——后来成了每次出发的起点。"
-    summary: "2021 年文字里憧憬的新城，如今成了常居地与飞往阿拉斯加、落基山、美西大环线的起点。"
+    quote: "说西雅图很漂亮很好玩，还能飞钓顺便喂熊——后来成了每次出发的起点，也装下了四季的烟火。"
+    summary: "从憧憬的新城变成常居主场：飞往阿拉斯加与落基山的起点，也记下 2026 年绿茵场、白送的越野雪板、厨艺元年、湖边烧烤与海边挖生蚝。"
     posts:
-      - title: "春风不老"
-        url: "/posts/2024-02-09-chun-feng-bu-lao/"
+      - title: "2026的冬天"
+        url: "/posts/2026-12-17-2026-de-dong-tian/"
       - title: "阿拉斯加的极昼"
         url: "/posts/2025-07-04-alaska/"
+      - title: "春风不老"
+        url: "/posts/2024-02-09-chun-feng-bu-lao/"
 
   - id: "washington-dc"
     kind: "life"
